@@ -1,7 +1,7 @@
 {
   "frames": 120,
-  "pattern": "img/3d/bridge/b{i}.webp",
-  "mobile": "img/3d/bridge-m/b{i}.webp",
+  "pattern": "img/3d/neva/b{i}.webp",
+  "mobile": "img/3d/neva-m/b{i}.webp",
   "pad": 3,
-  "note": "Положите кадры рендера в img/3d/bridge/ (b000.webp, b001.webp ...) и впишите их число в frames"
+  "note": "Большой Смоленский мост через Неву (ТКР 2.4.1, лист 1), окружение — OpenStreetMap. Исходники: _kit/src/madis/blender/neva.py"
 }

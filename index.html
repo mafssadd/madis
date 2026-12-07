@@ -21,6 +21,7 @@
 </script>
 <style>
 /* Forum и Onest лежат локально в fonts/ (OFL), без запросов к Google */
+@font-face{font-family:'MadisLogo';font-style:normal;font-weight:700;font-display:block;src:url(fonts/opensans-logo.woff2) format('woff2')}
 @font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Onest';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -70,8 +71,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hdr-row{height:76px;display:flex;align-items:center;gap:40px;padding:0 var(--gut);max-width:1600px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo img{height:34px;width:auto}
-.logo b{font:400 22px/1 var(--serif);letter-spacing:.06em}
-.logo small{display:block;font:400 10px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.7;margin-top:5px}
+/* фирменный шрифт логотипа — Open Sans Bold (только буквы «МАДИС Инжиниринг», 4 КБ) */
+.logo b,.logo small{display:block;font:700 16px/1.08 'MadisLogo',var(--sans);letter-spacing:.01em}
 .nav{display:flex;gap:24px;margin-left:auto}
 .nav a{font:400 14px var(--sans);text-decoration:none;opacity:.78;position:relative;padding:6px 0;white-space:nowrap}
 .nav a:hover,.nav a.on{opacity:1}
@@ -88,7 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .no-x .hero{height:auto}
 @media (max-width:900px){
   .hdr-row{height:58px;gap:12px}
-  .logo img{height:28px} .logo b{font-size:19px}
+  .logo img{height:28px} .logo b,.logo small{font-size:14px}
   .hdr .pill,.hdr-tel{display:none}
   .nav{position:absolute;left:0;right:0;top:58px;height:46px;margin:0;padding:0 var(--gut);gap:24px;overflow-x:auto;scrollbar-width:none;align-items:center;border-top:1px solid var(--night-line);background:inherit}
   .nav::-webkit-scrollbar{display:none}
@@ -104,23 +105,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .js #services{position:relative;z-index:1;margin-top:-100vh}
 @media (max-width:900px){ .js .hero{height:280vh} }
 .hero-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
-.hero-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(120% 70% at 50% 100%,#2b2a2a 0%,#1b1c1e 45%,var(--night) 80%)}
 /* вечернее небо под прозрачными кадрами рендера: горизонт рендера на ~68% высоты */
-.has-3d .hero-sky{background:radial-gradient(70% 22% at 50% 68%,rgba(214,140,88,.38),transparent 70%),linear-gradient(180deg,#0b1019 0%,#151c2a 34%,#2a2d3c 56%,#4b3c3e 66%,#1a1b20 74%,#0f1014 100%)}
+.hero-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 22% at 50% 68%,rgba(214,140,88,.38),transparent 70%),linear-gradient(180deg,#0b1019 0%,#151c2a 34%,#2a2d3c 56%,#4b3c3e 66%,#1a1b20 74%,#0f1014 100%)}
 .hero-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 55%;transform-origin:55% 60%;filter:saturate(.85) brightness(.82)}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,23,25,.78) 0%,rgba(22,23,25,.25) 38%,rgba(22,23,25,.35) 70%,rgba(22,23,25,.92) 100%)}
+/* пока кадры не распакованы — первый кадр облёта картинкой, выровнен как на canvas (hero.ky=1 → низ) */
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .has-3d .hero-photo{display:none}
 .hero-title{position:absolute;left:0;right:0;top:calc(var(--hdr) + 3vh);z-index:-1;text-align:center;font:400 clamp(40px,7.9vw,150px)/.9 var(--serif);text-transform:uppercase;letter-spacing:.005em;pointer-events:none}
 .hero-title span{display:block;white-space:nowrap}
-.hero-bridge{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
-.has-3d .hero-bridge{display:block}
+.hero-bridge{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .hero-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 var(--gut) 28px;display:flex;align-items:flex-end;gap:24px}
 .hero-lead{max-width:430px;font:300 16px/1.55 var(--sans);color:#d9d7d2}
-.quick{display:flex;gap:10px;margin-left:auto;justify-content:flex-end} /* четыре кнопки всегда в один ряд */
-.quick a{display:flex;flex-direction:column;gap:2px;padding:12px 16px 11px;border:1px solid var(--night-line);border-radius:var(--r);text-decoration:none;background:rgba(22,23,25,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,background .25s;min-width:0}
+.quick{display:flex;gap:10px;margin-left:auto;justify-content:flex-end;flex:0 1 820px} /* четыре кнопки всегда в один ряд, одной ширины */
+.quick a{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 16px 11px;border:1px solid var(--night-line);border-radius:var(--r);text-decoration:none;background:rgba(22,23,25,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,background .25s;min-width:0}
 .quick a:hover{border-color:rgba(236,234,229,.5);background:rgba(22,23,25,.7)}
-.quick b{font:400 21px/1.1 var(--serif);letter-spacing:.01em}
+.quick b{font:400 18px/1.15 var(--serif);letter-spacing:.01em}
 .quick small{font:300 12.5px/1.3 var(--sans);color:var(--night-mut)}
 .hero-line{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(100% + 18px);height:1px;background:var(--night-line)}
 @media (max-width:900px){
@@ -128,9 +127,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero-title .l2{white-space:normal}
   .hero-foot{flex-direction:column;align-items:stretch;gap:16px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .hero-lead{font-size:14.5px}
-  .quick{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .quick{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
   .quick a{min-width:0;padding:10px 12px 9px}
-  .hero-photo img{object-position:30% 50%}
 }
 
 /* ---------- section basics ---------- */
@@ -217,9 +215,6 @@ section{position:relative}
 .no-x .xp-media{position:relative;clip-path:none;height:60vh;margin:40px var(--gut) 0;border-radius:var(--r);overflow:hidden}
 .no-x .xp-cap{position:static;opacity:1;color:var(--ink);padding:20px var(--gut) 0}
 .no-x .xp-cap p{color:var(--mut)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:110px 0 90px;border-bottom:1px solid var(--line)}
-.stat b{display:block;font:400 clamp(56px,6vw,96px)/.9 var(--serif)}
-.stat span{display:block;margin-top:14px;font-size:15px;color:var(--mut);max-width:260px}
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:60px 0 36px;align-items:center}
 .flt span{font:400 14px var(--sans);color:var(--mut);margin-right:10px}
 .flt button{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:40px;font:400 14px var(--sans);transition:all .2s}
@@ -277,7 +272,6 @@ section{position:relative}
   .xp-h{font-size:clamp(34px,10.6vw,64px)}
   .xp-slot{width:2.2em}
   .xp-cap{right:var(--gut);bottom:calc(96px + env(safe-area-inset-bottom))} /* выше нижней панели с кнопками */
-  .stats{grid-template-columns:1fr 1fr;gap:36px 18px;padding:64px 0 56px}
   .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 8px;scrollbar-width:none}
   .grid::-webkit-scrollbar{display:none}
   .card{flex:0 0 82%;scroll-snap-align:start}
@@ -347,7 +341,6 @@ section{position:relative}
   .agree ul{grid-template-columns:1fr 1fr;gap:0 16px}
   .agree li{font-size:14px}
   .agree li small{display:none}
-  .map{height:240px}
 }
 
 /* ---------- clients ---------- */
@@ -411,12 +404,12 @@ fieldset.fld{border:0}
 .ct-info{grid-column:9 / span 4;display:flex;flex-direction:column;gap:26px}
 .ct-info small{display:block;color:var(--night-mut);font-size:13px;margin-bottom:6px}
 .ct-info a,.ct-info span{font:400 24px/1.25 var(--serif);text-decoration:none;display:block}
-.ct-way{font-size:15px;line-height:1.55;color:#cfcdc8}
-.ct-info a.ct-route{font:400 15px var(--sans);text-decoration:underline;margin-top:8px}
 .ct-info a:hover{color:#fff;text-decoration:underline}
-.map{margin-top:90px;height:380px;border-radius:var(--r);overflow:hidden;position:relative;background:#232427;display:grid;place-items:center;border:1px solid var(--night-line)}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-.map button{color:var(--night-ink)}
+.ct-info a.ct-map{display:inline-flex;align-items:center;gap:10px;width:max-content;margin-top:16px;padding:11px 16px 11px 13px;border:1px solid var(--night-line);border-radius:40px;font:400 14px/1 var(--sans);color:var(--night-ink);transition:border-color .25s,background .25s}
+.ct-info a.ct-map:hover{border-color:rgba(236,234,229,.55);background:rgba(255,255,255,.04);text-decoration:none}
+.ct-map svg{width:16px;height:16px;flex:none;color:var(--red)}
+.ct-map svg.ar{width:13px;height:13px;color:var(--night-mut);transition:transform .25s}
+.ct-map:hover svg.ar{transform:translate(2px,-2px)}
 .ft{background:var(--night);color:var(--night-ink);padding:60px 0 30px;overflow:hidden}
 .ft-big{font:400 clamp(110px,24vw,420px)/.8 var(--serif);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:#26272a;margin:0 0 30px -.04em;user-select:none}
 .ft-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:13px;color:var(--night-mut);border-top:1px solid var(--night-line);padding-top:22px}
@@ -426,7 +419,6 @@ fieldset.fld{border:0}
   .form,.ct-info{grid-column:1}
   .form{grid-template-columns:1fr}
   .ct-info{margin-top:40px}
-  .map{height:300px;margin-top:56px}
   .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
@@ -481,7 +473,7 @@ fieldset.fld{border:0}
       <a href="#clients">Наши заказчики</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="hdr-tel" href="tel:+74957900992">+7 (495) 790-09-92</a>
+    <a class="hdr-tel" href="tel:+79104210997">+7 (910) 421-09-97</a>
     <a class="pill" href="#contacts">Связаться</a>
   </div>
   <i class="hdr-prog" id="hdrProg"></i>
@@ -492,17 +484,17 @@ fieldset.fld{border:0}
 <section class="hero" id="top" aria-label="МАДИС Инжиниринг">
   <div class="hero-pin" id="heroPin">
     <div class="hero-sky"></div>
-    <div class="hero-photo"><img src="img/hero-night-1600.webp" srcset="img/hero-night-800.webp 800w, img/hero-night-1600.webp 1600w, img/hero-night-2400.webp 2400w" sizes="100vw" alt="Ночной монтаж пролётного строения краном, трасса Р-22 «Каспий»" fetchpriority="high"></div>
+    <picture class="hero-photo"><source media="(max-width:900px)" srcset="img/3d/neva2-m/b000.webp"><img src="img/3d/neva2/b000.webp" alt="Большой Смоленский мост через Неву вечером" fetchpriority="high"></picture>
     <h1 class="hero-title" id="heroTitle"><span class="l1">Знаем, как</span><span class="l2">спроектировать мост</span></h1>
     <canvas class="hero-bridge" id="bridge" aria-hidden="true"></canvas>
     <div class="hero-foot">
       <i class="hero-line"></i>
       <p class="hero-lead">МАДИС Инжиниринг — проектная организация. Основное направление — разработка проектной и рабочей документации с сопровождением в органах экспертизы.</p>
             <nav class="quick" aria-label="Коротко об услугах">
-        <a href="#svc-pos"><b>ПД</b><small>проектная документация</small></a>
-        <a href="#svc-rd"><b>РД</b><small>рабочая документация</small></a>
-        <a href="#svc-ppr"><b>ППР</b><small>проекты производства работ</small></a>
-        <a href="#svc-pos"><b>Экспертиза</b><small>сопровождение до заключения</small></a>
+        <a href="#svc-pos"><b>Проектная документация</b></a>
+        <a href="#svc-pos"><b>Экспертиза</b></a>
+        <a href="#svc-rd"><b>Рабочая документация</b></a>
+        <a href="#svc-ppr"><b>Проекты производства работ</b></a>
       </nav>
     </div>
   </div>
@@ -523,19 +515,35 @@ fieldset.fld{border:0}
       <li id="svc-pos">
         <h3>Проектная документация</h3>
         <div class="svc-b">
-          <p>Разработка проектной документации в соответствии с постановлением Правительства РФ № 87 с сопровождением в органах экспертизы.</p>
+          <p>Разработка проектной документации в соответствии с постановлением Правительства РФ № 87 (от 16.02.2008) с сопровождением в органах экспертизы: ФАУ «Главгосэкспертиза России», ГАУ «Мосгосэкспертиза», региональных и негосударственных экспертизах.</p>
         </div>
       </li>
       <li id="svc-rd">
         <h3>Рабочая документация</h3>
         <div class="svc-b">
-          <p>Комплекты рабочих чертежей КР, КМ, КЖ, АР, ВЗиС, СВСиУ с последующим согласованием в уполномоченных организациях.</p>
+          <p>Комплексная разработка разделов рабочей документации с последующим согласованием в уполномоченных организациях.</p>
+        </div>
+      </li>
+      <li id="svc-arch">
+        <h3>Архитектурно-градостроительные решения<small>АГР</small></h3>
+        <div class="svc-b">
+          <p>Разработка альбомов АГР с сопровождением согласования на рабочей группе главного архитектора города Москвы.</p>
+          <details class="tray">
+            <summary>Подробнее</summary>
+          <ul>
+            <li>презентация с вариантами архитектурного облика проектируемых объектов</li>
+            <li>сопровождение согласования варианта на рабочей группе главного архитектора Москвы</li>
+            <li>буклет АГР согласованного варианта</li>
+            <li>низкополигональная (НПМ) и высокополигональная (ВПМ) модели, цифровая информационная модель (ЦИМ)</li>
+            <li>сопровождение процедуры согласования</li>
+          </ul>
+          </details>
         </div>
       </li>
       <li id="svc-bim">
         <h3>BIM-проектирование</h3>
         <div class="svc-b">
-          <p>Построение низкополигональных и высокополигональных моделей.</p>
+          <p>Разработка низко- и высокополигональных моделей (НПМ, ВПМ) и цифровых информационных моделей (ЦИМ) объектов — для презентации, согласования и экспертизы проектных решений.</p>
         </div>
       </li>
       <li id="svc-ppr">
@@ -551,6 +559,7 @@ fieldset.fld{border:0}
             <li>надвижка пролётного строения</li>
             <li>опускание пролётного строения на опорные части</li>
             <li>работа с плавсредств: подача, подъём и опускание пролётов</li>
+            <li>монтаж и демонтаж СВСиУ</li>
             <li>технологические регламенты</li>
           </ul>
           </details>
@@ -564,6 +573,7 @@ fieldset.fld{border:0}
             <summary>Подробнее</summary>
           <ul>
             <li>ФАУ «Главгосэкспертиза России»</li>
+            <li>ГАУ «Мосгосэкспертиза»</li>
             <li>ОАО «РЖД»: акты-допуски, наряды-допуски</li>
             <li>ГКУ «Организатор перевозок»</li>
             <li>Департамент транспорта Москвы</li>
@@ -601,29 +611,22 @@ fieldset.fld{border:0}
   <div class="xp" id="xp">
     <h2 class="xp-h" id="objH"><span class="l1">Объекты</span><span class="l2">с нашим участием <i class="xp-slot" id="xpSlot"></i></span><span class="l3">по всей стране</span></h2>
     <div class="xp-media" id="xpMedia"><img src="img/m11-wide-1600.webp" srcset="img/m11-wide-800.webp 800w, img/m11-wide-1600.webp 1600w, img/m11-wide-2400.webp 2400w" sizes="100vw" alt="Строительство моста через Волгу на трассе М-11: пролётное строение перед продольной надвижкой, вид с воздуха" loading="lazy"></div>
-    <div class="xp-cap" id="xpCap"><b>М-11 «Нева», мост через Волгу</b><p>Комплексный ППР на строительство моста, включая продольную надвижку пролётного строения.</p></div>
+    <div class="xp-cap" id="xpCap"><b>М-11 «Нева», мост через Волгу</b><p>Разработка комплексного ППР на строительство моста, включая продольную надвижку пролётного строения.</p></div>
   </div>
   <div class="wrap">
-    <div class="stats" id="stats">
-      <div class="stat"><b data-n="25">25</b><span>объектов в портфолио: мосты, путепроводы, магистрали</span></div>
-      <div class="stat"><b data-n="7">7</b><span>рек — мосты через Волгу, Каму, Неву, Волхов, Мсту, Москву-реку и Суру</span></div>
-      <div class="stat"><b data-n="3">3</b><span>уровня экспертизы: государственная федеральная, государственная региональная, негосударственная</span></div>
-      <div class="stat"><b data-n="11">11</b><span>владельцев сетей и дорог, с которыми уже согласовывали работы</span></div>
-    </div>
-
     <article class="feat" id="feat-konc">
       <div class="feat-head">
         <small>Москва · дорога от Ленинградского шоссе до 3-й Магистральной улицы</small>
-        <h3>Концессия Ленинградки</h3>
+        <h3>Скоростная магистраль</h3>
         <p>Разработка ПОС и ТКР, включая подпорные стенки и инженерные сети, с сопровождением в ГАУ «Мосгосэкспертиза».</p>
         <div class="card-foot"><span class="code">ПОС</span><span class="code">ТКР</span></div>
       </div>
-      <button class="feat-fig card-fig" type="button" data-open="konc" aria-label="Открыть: Концессия Ленинградки"><img src="img/konc-1600.webp" srcset="img/konc-800.webp 800w, img/konc-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Визуализация развязки с эстакадами над железной дорогой и магистралью" loading="lazy"></button>
+      <button class="feat-fig card-fig" type="button" data-open="konc" aria-label="Открыть: Скоростная магистраль"><img src="img/konc-1600.webp" srcset="img/konc-800.webp 800w, img/konc-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Визуализация развязки с эстакадами над железной дорогой и магистралью" loading="lazy"></button>
       <dl class="feat-nums">
-        <div><dt>1&nbsp;606 свай</dt><dd>буронабивных: 1&nbsp;228 под опоры эстакады и съездов, 378 под подпорные стены</dd></div>
+        <div><dt>1&nbsp;606 свай</dt><dd>искусственных сооружений, в том числе буронабивных: 1&nbsp;228 под опоры эстакады и съездов, 378 под подпорные стены</dd></div>
         <div><dt>18&nbsp;134 т</dt><dd>металлоконструкций пролётных строений — по массе больше двух Эйфелевых башен</dd></div>
-        <div><dt>МЦК</dt><dd>работы вдоль действующего МЦК в технологические окна — без остановки движения поездов</dd></div>
-        <div><dt>Экспертиза</dt><dd>провели документацию через согласующие организации, в том числе ОАО «РЖД», и получили положительное заключение экспертизы</dd></div>
+        <div><dt>5</dt><dd>пересечений с действующими МЦК, МЦД и городскими магистралями — работы в технологические окна, без остановки движения</dd></div>
+        <div><dt>Согласование</dt><dd>получено положительное заключение экспертизы, документация согласована в службах ОАО «РЖД», ГУП «Московский метрополитен», ГБУ «Гормост» и других</dd></div>
       </dl>
     </article>
 
@@ -637,7 +640,7 @@ fieldset.fld{border:0}
       <button class="feat-fig card-fig" type="button" data-open="vszhm" aria-label="Открыть чертежи ВСМ"><img src="img/vsm-photo-1600.webp" srcset="img/vsm-photo-800.webp 800w, img/vsm-photo-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Строительство эстакады ВСМ Санкт-Петербург — Москва: монтаж пролётных строений на опорах" loading="lazy"></button>
       <dl class="feat-nums">
         <div><dt>30 ИССО</dt><dd>мосты и эстакады на участке трассы около 95 км</dd></div>
-        <div><dt>843 опоры</dt><dd>СВСиУ и ограждения котлованов для каждой опоры</dd></div>
+        <div><dt>843 опоры</dt><dd>ограждения котлованов и СВСиУ для каждой опоры</dd></div>
         <div><dt>26,9 км</dt><dd>суммарная длина искусственных сооружений</dd></div>
         <div><dt>6,1 км</dt><dd>самое длинное ИССО — 188 опор</dd></div>
       </dl>
@@ -647,16 +650,10 @@ fieldset.fld{border:0}
       <div class="feat-head">
         <small>Санкт-Петербург · створ Б. Смоленского пр. — ул. Коллонтай</small>
         <h3>Мост через Неву</h3>
-        <p>Комплекс ППР на сооружение моста, в том числе монтаж блоков пролётного строения с плавучих систем.</p>
+        <p>Разработка комплексного ППР на сооружение моста, в том числе монтаж блоков пролётного строения с плавучих систем.</p>
         <blockquote class="feat-quote"><p>«Выражаем благодарность работникам и руководству ООО „МАДИС Инжиниринг“ за оказанное содействие и техническую поддержку».</p><cite>Благодарственное письмо АО «Дороги и мосты» (Мостоотряд-99) от 24.11.2025 — после сплава и подъёма разводного пролётного строения Большого Смоленского моста</cite></blockquote>
       </div>
       <button class="feat-fig card-fig" type="button" data-open="neva" aria-label="Открыть: Мост через Неву"><img src="img/neva-1600.webp" srcset="img/neva-800.webp 800w, img/neva-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Монтаж блоков пролётного строения моста через Неву с плавучих систем" loading="lazy"></button>
-      <dl class="feat-nums">
-        <div><dt>Арки</dt><dd>арочные пролётные строения: выразительный силуэт и большие пролёты без промежуточных опор в русле</dd></div>
-        <div><dt>Облик</dt><dd>конструкции выполнены в строгом соответствии с архитектурной концепцией — мост стал частью облика исторического города</dd></div>
-        <div><dt>40+ лет</dt><dd>первый за последние 40 с лишним лет новый разводной мост в Санкт-Петербурге</dd></div>
-        <div><dt>С воды</dt><dd>доставка и монтаж блоков пролётного строения с плавучих систем</dd></div>
-      </dl>
     </article>
     <article class="feat">
       <div class="feat-head">
@@ -669,7 +666,7 @@ fieldset.fld{border:0}
         <div><dt>436 га</dt><dd>общая площадь реализованных объектов благоустройства</dd></div>
         <div><dt>160 га</dt><dd>по программе «Развитие городской среды»</dd></div>
         <div><dt>126 га</dt><dd>обустройство районов Восточного административного округа</dd></div>
-        <div><dt>11</dt><dd>организаций, в которых провели документацию до положительного заключения: метро, энергетика, теплосети, водоканал, газ и связь</dd></div>
+        <div><dt>11</dt><dd>заинтересованных организаций и департаментов, в которых провели документацию до положительного заключения: метро, энергетика, теплосети, водоканал, газ и связь</dd></div>
       </dl>
     </article>
 
@@ -722,11 +719,11 @@ fieldset.fld{border:0}
       <h2 id="clH" class="split">Наши заказчики</h2>
       <p>Компании, для которых мы разрабатывали проекты производства работ, ПОС и рабочую документацию.</p>
     </div>
-    <ul class="logos"><li><span class="lg" style="background:#dadbde"><img src="img/logos/nps.webp" alt="АО «Дороги и мосты»" loading="lazy"></span><small>АО «Дороги и мосты»</small></li><li><span class="lg" style="background:#dcdee1"><img src="img/logos/mostdorstroy.webp" alt="ООО «Мостдорстрой»" loading="lazy"></span><small>ООО «Мостдорстрой»</small></li><li><span class="lg" style="background:#ebe0d7"><img src="img/logos/stroyproekt.webp" alt="АО «Институт «Стройпроект»" loading="lazy"></span><small>АО «Институт «Стройпроект»</small></li><li><span class="lg" style="background:#d1d4d7"><img src="img/logos/misk.webp" alt="АО «МИСК»" loading="lazy"></span><small>АО «МИСК»</small></li><li><span class="lg" style="background:#e2e1de"><img src="img/logos/transproekt.webp" alt="ООО «Транспроект»" loading="lazy"></span><small>ООО «Транспроект»</small></li><li><span class="lg" style="background:#d8dbde"><img src="img/logos/icmit.webp" alt="ООО «ИЦ «МиТ»" loading="lazy"></span><small>ООО «ИЦ «МиТ»</small></li><li><span class="lg" style="background:#dddedf"><img src="img/logos/almacor.webp" alt="ООО «АльмакорГруп»" loading="lazy"></span><small>ООО «АльмакорГруп»</small></li><li><span class="lg" style="background:#d2d4d8"><img src="img/logos/geoproekt.webp" alt="ООО «Гео-Проект»" loading="lazy"></span><small>ООО «Гео-Проект»</small></li><li><span class="lg" style="background:#d3d5d8"><img src="img/logos/lider.webp" alt="ООО ПК «ЛИДЕРГРУПП»" loading="lazy"></span><small>ООО ПК «ЛИДЕРГРУПП»</small></li><li><span class="lg" style="background:#d8dade"><img src="img/logos/dmt.webp" alt="DMT Групп" loading="lazy"></span><small>DMT Групп</small></li><li><span class="lg" style="background:#d4d5d9"><img src="img/logos/magistral.webp" alt="ГК «Магистраль»" loading="lazy"></span><small>ГК «Магистраль»</small></li><li><span class="lg" style="background:#dadbde"><img src="img/logos/morissot.webp" alt="Институт «Мориссот»" loading="lazy"></span><small>Институт «Мориссот»</small></li></ul>
+    <ul class="logos"><li><span class="lg" style="background:#dadbde"><img src="img/logos/nps.webp" alt="АО «Дороги и мосты»" loading="lazy"></span><small>АО «Дороги и мосты»</small></li><li><span class="lg" style="background:#dcdee1"><img src="img/logos/mostdorstroy.webp" alt="ООО «Мостдорстрой»" loading="lazy"></span><small>ООО «Мостдорстрой»</small></li><li><span class="lg" style="background:#ebe0d7"><img src="img/logos/stroyproekt.webp" alt="АО «Институт «Стройпроект»" loading="lazy"></span><small>АО «Институт «Стройпроект»</small></li><li><span class="lg" style="background:#d1d4d7"><img src="img/logos/misk.webp" alt="АО «МИСК»" loading="lazy"></span><small>АО «МИСК»</small></li><li><span class="lg" style="background:#e2e1de"><img src="img/logos/transproekt.webp" alt="ООО «Транспроект»" loading="lazy"></span><small>ООО «Транспроект»</small></li><li><span class="lg" style="background:#d8dbde"><img src="img/logos/icmit.webp" alt="ООО «ИЦ «МиТ»" loading="lazy"></span><small>ООО «ИЦ «МиТ»</small></li><li><span class="lg" style="background:#dadbde"><img src="img/logos/gorinzhproekt.webp" alt="ООО «Горинжпроект-М»" loading="lazy"></span><small>ООО «Горинжпроект-М»</small></li><li><span class="lg" style="background:#d2d4d8"><img src="img/logos/geoproekt.webp" alt="ООО «Гео-Проект»" loading="lazy"></span><small>ООО «Гео-Проект»</small></li><li><span class="lg" style="background:#d3d5d8"><img src="img/logos/lider.webp" alt="ООО ПК «ЛИДЕРГРУПП»" loading="lazy"></span><small>ООО ПК «ЛИДЕРГРУПП»</small></li><li><span class="lg" style="background:#d8dade"><img src="img/logos/dmt.webp" alt="DMT Групп" loading="lazy"></span><small>DMT Групп</small></li><li><span class="lg" style="background:#d4d5d9"><img src="img/logos/magistral.webp" alt="ГК «Магистраль»" loading="lazy"></span><small>ГК «Магистраль»</small></li><li><span class="lg" style="background:#dadbde"><img src="img/logos/morissot.webp" alt="Институт «Мориссот»" loading="lazy"></span><small>Институт «Мориссот»</small></li></ul>
     <div class="lic">
       <h3>Допуски</h3>
       <div class="lic-cards">
-        <div class="lic-card"><b>СРО</b><p>Член СРО в области инженерных изысканий и архитектурно-строительного проектирования.</p><code>рег. № П-065-009717109625-0397</code></div>
+        <div class="lic-card"><b>СРО</b><p>Член СРО в области инженерных изысканий и архитектурно-строительного проектирования.</p></div>
         <div class="lic-card"><b>НОПРИЗ</b><p>Наши специалисты состоят в Национальном реестре специалистов НОПРИЗ.</p></div>
         <div class="lic-card"><b>Ростехнадзор</b><p>Сотрудники аттестованы в Ростехнадзоре.</p></div>
       </div>
@@ -743,8 +740,7 @@ fieldset.fld{border:0}
     </div>
     <div class="ct">
       <form class="form" id="form" novalidate>
-        <div class="fld"><label for="fName">Как к вам обращаться</label><input id="fName" name="name" autocomplete="name"></div>
-        <div class="fld"><label for="fOrg">Компания</label><input id="fOrg" name="org" autocomplete="organization"></div>
+        <div class="fld w"><label for="fName">Как к вам обращаться</label><input id="fName" name="name" autocomplete="name"></div>
         <div class="fld w"><label for="fCt">Телефон или почта</label><input id="fCt" name="ct" autocomplete="tel"></div>
         <div class="fld w"><label for="fMsg">Ваш запрос</label><textarea id="fMsg" name="msg"></textarea></div>
         <div class="form-act">
@@ -755,11 +751,10 @@ fieldset.fld{border:0}
       <div class="ct-info">
         <div><small>Телефоны</small><a href="tel:+74957900992">+7 (495) 790-09-92</a><a href="tel:+79104210997">+7 (910) 421-09-97</a></div>
         <div><small>Почта</small><a href="mailto:post@madis.pro">post@madis.pro</a></div>
-        <div><small>Офис</small><span>Москва, ул. Академика Королёва, 13, стр. 1</span></div>
-        <div><small>Вход</small><p class="ct-way">5 подъезд в северо-западном углу внутреннего двора. Пешком — с Новомосковской улицы, между магазином «Да!» и автомойкой. На машине — через шлагбаум со стороны Аргуновской улицы. Трамвай 11, 17, 25 до «Аргуновская улица» — 5 минут пешком, метро ВДНХ — 20 минут.</p><a class="ct-route" href="https://yandex.ru/maps/?rtext=~55.819901,37.618427&rtt=pd" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a></div>
+        <div><small>Офис</small><span>Москва, ул. Академика Королёва, 13, стр. 1</span>
+          <a class="ct-map" href="https://yandex.ru/maps/?pt=37.618427,55.819901&amp;z=17&amp;l=map" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Открыть на Яндекс Картах<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></div>
       </div>
     </div>
-    <div class="map" id="map"><button class="pill" type="button" id="mapBtn">Показать офис на карте</button></div>
   </div>
 </section>
 </main>
@@ -777,7 +772,7 @@ fieldset.fld{border:0}
 
 <div class="mbar" aria-label="Связаться">
   <a href="#contacts">Связаться</a>
-  <a href="tel:+74957900992">Позвонить</a>
+  <a href="tel:+79104210997">Позвонить</a>
   <a href="mailto:post@madis.pro">Написать</a>
 </div>
 
@@ -822,25 +817,25 @@ const Q=new URLSearchParams(location.search);
 /* ---------------- data ---------------- */
 const OBJ=[
  {id:'vszhm',g:'feat',t:'ВСМ Санкт-Петербург — Москва',pl:'ВСМ Санкт-Петербург — Москва · 2 этап, участок Великий Новгород — Валдай',k:['ПОС','СВСиУ'],tx:'Разработка ПОС, включая СВСиУ: 30 искусственных сооружений, 843 опоры, 26,9 км. Ограждения котлованов, временные рабочие мосты, схемы монтажа пролётных строений — в том числе ж/б балок L = 32,6 м массой 698,5 т краном грузоподъёмностью 900 т.',im:['vszhm','vszhm-2','vszhm-3','vszhm-4','vszhm-kotl']},
- {id:'konc',g:'feat',t:'Концессия Ленинградки',pl:'Москва · дорога от Ленинградского шоссе до 3-й Магистральной улицы',k:['ПОС','ТКР'],tx:'Разработка ПОС и ТКР, включая подпорные стенки и инженерные сети, с сопровождением в ГАУ «Мосгосэкспертиза».',im:['konc']},
- {id:'neva',g:'most',t:'Мост через Неву',pl:'Санкт-Петербург · створ Б. Смоленского пр. — ул. Коллонтай',k:['ППР'],tx:'Новая транспортная магистраль с мостом через Неву, 1-й и 2-й этапы. Комплекс ППР на сооружение моста, в том числе монтаж блоков пролётного строения с плавучих систем.',im:['neva','neva-2']},
- {id:'kama',g:'most',t:'Мост через Каму, Пермь',pl:'Северный ж/д обход Перми · 5-й этап',k:['ППР'],tx:'Мостовой переход через Каму на северном железнодорожном обходе Перми. Комплекс ППР на сооружение моста, в том числе надвижка пролётного строения.',im:['kama','kama-2']},
- {id:'m12',g:'most',t:'Мост через Волгу, М-12',pl:'Трасса М-12 «Восток»',k:['ППР'],tx:'Комплексная разработка ППР на строительство моста через Волгу.',im:['m12','m12-2']},
- {id:'m11',g:'most',t:'Мост через Волгу, М-11',pl:'Трасса М-11 «Нева» · Тверская область',k:['ППР'],tx:'Комплексная разработка ППР на строительство моста через Волгу, включая продольную надвижку пролётного строения.',im:['m11','m11-2']},
- {id:'volhov',g:'most',t:'Мост через Волхов',pl:'Трасса М-10 «Россия» · Новгородская область',k:['ППР'],tx:'Комплексная разработка ППР на капитальный ремонт моста: этапы демонтажа блоков пролётного строения с воды.',im:['volhov','volhov-2']},
- {id:'nkamsk',g:'most',t:'Мост через Каму, Нижнекамск',pl:'Обход города Нижнекамска',k:['ППР','СВСиУ'],tx:'Технологический регламент на работу флота и якорных устройств для сооружения русловых опор, СВСиУ для сооружения опор, перевозка бурового оборудования.',im:['nkamsk','nkamsk-2']},
+ {id:'konc',g:'feat',t:'Скоростная магистраль',pl:'Москва · дорога от Ленинградского шоссе до 3-й Магистральной улицы',k:['ПОС','ТКР'],tx:'Разработка ПОС и ТКР, включая подпорные стенки и инженерные сети, с сопровождением в ГАУ «Мосгосэкспертиза».',im:['konc']},
+ {id:'neva',g:'most',t:'Мост через Неву',pl:'Санкт-Петербург · створ Б. Смоленского пр. — ул. Коллонтай',k:['ППР'],tx:'Новая транспортная магистраль с мостом через Неву, 1-й и 2-й этапы. Разработка комплексного ППР на сооружение моста, в том числе монтаж блоков пролётного строения с плавучих систем.',im:['neva','neva-2']},
+ {id:'kama',g:'most',t:'Мост через Каму, Пермь',pl:'Северный ж/д обход Перми · 5-й этап',k:['ППР'],tx:'Мостовой переход через Каму на северном железнодорожном обходе Перми. Разработка комплексного ППР на сооружение моста, в том числе надвижка пролётного строения.',im:['kama','kama-2']},
+ {id:'m12',g:'most',t:'Мост через Волгу, М-12',pl:'Трасса М-12 «Восток»',k:['ППР'],tx:'Разработка комплексного ППР на строительство моста через Волгу.',im:['m12','m12-2']},
+ {id:'m11',g:'most',t:'Мост через Волгу, М-11',pl:'Трасса М-11 «Нева» · Тверская область',k:['ППР'],tx:'Разработка комплексного ППР на строительство моста через Волгу, включая продольную надвижку пролётного строения.',im:['m11','m11-2']},
+ {id:'volhov',g:'most',t:'Мост через Волхов',pl:'Трасса М-10 «Россия» · Новгородская область',k:['ППР'],tx:'Разработка комплексного ППР на капитальный ремонт моста: этапы демонтажа блоков пролётного строения с воды.',im:['volhov','volhov-2']},
+ {id:'nkamsk',g:'most',t:'Мост через Каму, Нижнекамск',pl:'Обход города Нижнекамска',k:['Техрегламент'],tx:'Технологический регламент на работу флота и якорных устройств для сооружения русловых опор, СВСиУ для сооружения опор, перевозка бурового оборудования.',im:['nkamsk','nkamsk-2']},
  {id:'myas',g:'most',t:'Мост через Москву-реку',pl:'Москва · створ улицы Мясищева',k:['BIM','ППР','СВСиУ'],tx:'Цифровая информационная (BIM) модель автомобильной дороги и искусственных сооружений. ППР на замыкание пролётного строения и СВСиУ для него.',im:['myas','myas-2']},
- {id:'zlat',g:'most',t:'Велопешеходный мост, Златоуст',pl:'Челябинская область',k:['ПОС'],tx:'Проектная документация: разделы ПОС и ТКР с сопровождением в экспертизе.',im:['zlat','zlat-2'],d:1},
- {id:'len',g:'most',t:'Мост, Ленинградское шоссе — 3-я Магистральная',pl:'Москва · улично-дорожная сеть, этап 4',k:['ПОС','СВСиУ'],tx:'Разработка ПОС, включая СВСиУ, на строительство моста: участок улично-дорожной сети от Ленинградского шоссе до 3-й Магистральной улицы.',im:['len'],d:1},
- {id:'r22',g:'put',t:'Путепроводы на Р-22',pl:'Трасса Р-22 «Каспий»',k:['ППР','ПОС'],tx:'Комплексная разработка ППР на строительство путепроводов и корректировка проектной документации с сопровождением в Главгосэкспертизе.',im:['r22','r22-2']},
- {id:'m1',g:'put',t:'Развязка на 59 км М-1',pl:'Трасса М-1 «Беларусь» · у парка «Патриот»',k:['СВСиУ'],tx:'Рабочая документация раздела «ВЗиС» для строительства развязки.',im:['m1','m1-2'],vz:1},
+ {id:'zlat',g:'most',t:'Велопешеходный мост, Златоуст',pl:'Челябинская область',k:['ПОС','ТКР'],tx:'Проектная документация: разделы ПОС и ТКР с сопровождением в экспертизе.',im:['zlat','zlat-2'],d:1},
+ {id:'m4',g:'most',t:'Мост через Малый Зеленчук',pl:'Трассы М-4 «Дон» и Р-217 «Кавказ»',k:['ПОС','СВСиУ'],tx:'Раздел ПОС, включая снос и СВСиУ.',im:['m4'],d:1},
+ {id:'r22',g:'put',t:'Путепроводы на Р-22',pl:'Трасса Р-22 «Каспий»',k:['ППР','ПОС'],tx:'Разработка комплексного ППР на строительство путепроводов и корректировка проектной документации с сопровождением в Главгосэкспертизе.',im:['r22','r22-2']},
+ {id:'len',g:'put',t:'Путепровод, Ленинградское шоссе — 3-я Магистральная',pl:'Москва · улично-дорожная сеть, этап 4',k:['ПОС','СВСиУ'],tx:'Разработка ПОС, включая СВСиУ, на строительство путепровода: участок улично-дорожной сети от Ленинградского шоссе до 3-й Магистральной улицы.',im:['len'],d:1},
  {id:'lub',g:'put',t:'Путепровод в Люберцах',pl:'Московская область · проезд № 4037',k:['ПОС','BIM'],tx:'ПОС и ТКР на путепровод с сопровождением в Мособлгосэкспертизе, ЦИММ-модель объекта.',im:['lub']},
  {id:'tzhk',g:'put',t:'Путепроводы ООО «ТЖК»',pl:'Объекты железнодорожной инфраструктуры',k:['ПОС'],tx:'ПОС и ТКР на путепроводы с сопровождением в Главгосэкспертизе.',im:['tzhk'],d:1},
  {id:'m04',g:'put',t:'Путепроводы на М-04',pl:'Знаменка — Луганск — Изварино',k:['СВСиУ'],tx:'Рабочая документация раздела «ВЗиС» для капремонта путепроводов.',im:['m04'],d:1,vz:1},
  {id:'svh',g:'put',t:'Северо-Восточная хорда, эстакады А и Б',pl:'Москва',k:['ППР','СВСиУ'],tx:'ППР на монтаж пролётных строений и опускание их на опорные части, СВСиУ для сооружения пролётных строений.',im:['svh'],d:1},
+ {id:'m1',g:'dor',t:'Развязка на 59 км М-1',pl:'Трасса М-1 «Беларусь» · у парка «Патриот»',k:['СВСиУ'],tx:'Рабочая документация раздела «ВЗиС» для строительства развязки.',im:['m1','m1-2'],vz:1},
  {id:'tpu',g:'dor',t:'Улично-дорожная сеть ТПУ «Сити»',pl:'Москва',k:['ПОС','BIM'],tx:'ПОС для транспортного обслуживания ТПУ «Сити» с сопровождением в Мосгосэкспертизе, ЦИММ-модель.',im:['tpu']},
  {id:'yuvh',g:'dor',t:'Юго-Восточная хорда',pl:'Москва · от Павелецкого направления МЖД до МКАД',k:['ПОС','СВСиУ'],tx:'Улично-дорожная сеть с искусственными сооружениями и переустройством коммуникаций. Разделы ПОС, ТКР, СВСиУ с сопровождением в Мосгосэкспертизе.',im:['yuvh'],d:1},
- {id:'m4',g:'dor',t:'М-4 «Дон» и Р-217 «Кавказ»',pl:'Автомобильные дороги',k:['ПОС','СВСиУ'],tx:'Раздел ПОС, включая снос и СВСиУ.',im:['m4'],d:1},
  {id:'poch',g:'dor',t:'Террасный парк в Почаинском овраге',pl:'Нижний Новгород',k:['ПОС','СВСиУ'],tx:'ПОС и СВСиУ, проектная и рабочая документация, с сопровождением в региональной экспертизе.',im:['poch'],d:1},
  {id:'kut',g:'dor',t:'Дублёр Кутузовского проспекта',pl:'Москва · от Молодогвардейской развязки до ММДЦ «Москва-Сити»',k:['ППР'],tx:'Проекты производства работ на сооружение опор: строительный генеральный план, шпунтовые ограждения котлованов, схемы строповки.',im:['kut'],d:1},
  {id:'sol',g:'dor',t:'Солнцево — Бутово',pl:'Москва',k:['ППР'],tx:'Проект производства работ.',im:['sol'],d:1},
@@ -897,7 +892,7 @@ function buildSpravka(){
   const per=14, pages=[]; for(let i=0;i<rows.length;i+=per) pages.push(rows.slice(i,i+per));
   $('#spravka').innerHTML=pages.map((pg,pi)=>`<div class="sp-sheet"><div class="sp-frame"></div><div class="sp-in">
    <h1>Справка об опыте выполнения аналогичных работ</h1>
-   <div class="sub">ООО «МАДИС Инжиниринг» · проектная организация · член СРО, рег. № П-065-009717109625-0397 · ${d}</div>
+   <div class="sub">ООО «МАДИС Инжиниринг» · проектная организация · член СРО · ${d}</div>
    <table><thead><tr><th style="width:9mm">№</th><th>Объект</th><th style="width:70mm">Местоположение</th><th style="width:30mm">Вид работ</th><th>Что выполнено</th></tr></thead><tbody>
    ${pg.map((o,i)=>`<tr><td>${pi*per+i+1}</td><td>${o.t}</td><td>${o.pl}</td><td>${tagLabel(o).join(', ')}</td><td>${o.tx}</td></tr>`).join('')}</tbody></table></div>
    <table class="sp-stamp"><tr><td style="width:30mm">Организация</td><td colspan="3" class="big">ООО «МАДИС Инжиниринг»</td></tr>
@@ -960,13 +955,10 @@ document.addEventListener('toggle',()=>window.ScrollTrigger&&ScrollTrigger.refre
 $('#form').addEventListener('submit',e=>{
   e.preventDefault(); const f=e.target; const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
   if(!v('ct')){ $('#formNote').textContent='Оставьте телефон или почту — иначе нам некуда ответить.'; $('#fCt').focus(); return; }
-  const body=`Здравствуйте!\n\nИмя: ${v('name')}\nКомпания: ${v('org')}\nКонтакт: ${v('ct')}\n\n${v('msg')}\n\n(ТЗ прикладываю к письму)`;
-  location.href='mailto:post@madis.pro?subject='+encodeURIComponent('Запрос с сайта'+(v('org')?': '+v('org'):''))+'&body='+encodeURIComponent(body);
+  const body=`Здравствуйте!\n\nИмя: ${v('name')}\nКонтакт: ${v('ct')}\n\n${v('msg')}\n\n(ТЗ прикладываю к письму)`;
+  location.href='mailto:post@madis.pro?subject='+encodeURIComponent('Запрос с сайта')+'&body='+encodeURIComponent(body);
   $('#formNote').textContent='Письмо готово в вашей почте — приложите ТЗ и отправьте.';
 });
-
-/* ---------------- map on click ---------------- */
-$('#mapBtn').addEventListener('click',()=>{ $('#map').innerHTML='<iframe title="Вход в офис МАДИС Инжиниринг на карте" src="https://yandex.ru/map-widget/v1/?ll=37.618600,55.819650&z=17&pt=37.618427,55.819901,pm2rdl" allowfullscreen loading="lazy"></iframe>'; });
 
 /* ---------------- 3D bridge slot ---------------- */
 /* frames[i]: ImageBitmap = распакован, 0 = распаковывается, null/пусто = нет. Рисуем только готовые ImageBitmap:
@@ -985,7 +977,7 @@ function drawBridge(){
   hero.ky=1-.5*f/(hero.n-1); /* экран шире кадра: в начале срезаем небо (мост внизу), к концу — поровну (крылья вверху) */
   const a=Math.floor(f), b=Math.min(hero.n-1,a+1), t=f-a;
   const ia=near(a), ib=near(b);
-  if(ia){ cx.clearRect(0,0,cv.width,cv.height); drawFrame(ia,1); if(t>0.02 && ib!==ia) drawFrame(ib,t); }
+  if(ia){ cx.clearRect(0,0,cv.width,cv.height); drawFrame(ia,1); if(t>0.02 && ib!==ia) drawFrame(ib,t); document.documentElement.classList.add('has-3d'); /* картинку-заглушку прячем только когда кадр уже на canvas */ }
   want(Math.round(f));
 }
 function near(i){ for(let d=0;d<hero.n;d++){ const x=hero.frames[i-d]||hero.frames[i+d]; if(x) return x; } return null; }
@@ -1009,7 +1001,7 @@ fetch('img/3d/bridge.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(
   const order=[]; for(let step=Math.max(1,Math.floor(m.frames/8));step>=1;step=Math.floor(step/2)){ for(let i=0;i<m.frames;i+=step) if(!order.includes(i)) order.push(i); if(step===1) break; }
   for(let i=0;i<m.frames;i++) if(!order.includes(i)) order.push(i);
   let k=0; const next=()=>{ if(k>=order.length) return; const i=order[k++];
-    fetch(url(i)).then(r=>r.ok?r.blob():null).then(bl=>{ if(bl){ hero.blobs[i]=bl; if(!hero.ready){hero.ready=true; document.documentElement.classList.add('has-3d'); sizeCanvas();} else drawBridge(); } next(); }).catch(next); };
+    fetch(url(i)).then(r=>r.ok?r.blob():null).then(bl=>{ if(bl){ hero.blobs[i]=bl; if(!hero.ready){hero.ready=true; sizeCanvas();} else drawBridge(); } next(); }).catch(next); };
   for(let c=0;c<4;c++) next();
 }).catch(()=>{});
 addEventListener('resize',()=>{ if(hero.ready) sizeCanvas(); });
@@ -1039,7 +1031,6 @@ function intro(){
   if(reduce) return;
   const t=SplitText.create('#heroTitle span',{type:'words,chars',charsClass:'ch'});
   gsap.from(t.chars,{opacity:0,filter:'blur(14px)',yPercent:30,duration:1.1,ease:'power3.out',stagger:.035});
-  gsap.from('.hero-photo img',{scale:1.18,duration:2.4,ease:'power2.out'});
   gsap.from(['.hero-lead','.quick a'],{opacity:0,y:18,duration:.9,ease:'power2.out',stagger:.07,delay:.5});
 }
 
@@ -1058,8 +1049,7 @@ if(!reduce){
     let rest; const settle=()=>{ gsap.killTweensOf(hero); hero.k=0; clearTimeout(rest); rest=setTimeout(()=>gsap.to(hero,{k:1,duration:.3,ease:'power1.out',onUpdate:drawBridge}),140); };
     const H=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.hero',start:'top top',endTrigger:'#services',end:'top bottom',scrub:hero.fixed===null?0.6:false,
       onUpdate:s=>{ if(hero.fixed===null){hero.p=s.progress; settle(); drawBridge();} if(s.isActive) theme('night'); }}});
-    H.to('.hero-photo img',{scale:1.32,yPercent:5,duration:.75},0)
-     .to('#heroTitle .l1',{xPercent:-14,opacity:0,duration:.33},.42)
+    H.to('#heroTitle .l1',{xPercent:-14,opacity:0,duration:.33},.42)
      .to('#heroTitle .l2',{xPercent:14,opacity:0,duration:.33},.42)
      .to('.hero-foot',{opacity:0,y:30,duration:.2},.3)
      .to('#bridge',{scale:1.06,duration:.3},.7);
@@ -1101,7 +1091,6 @@ if(!reduce){
      .to({},{duration:.15});
 
     /* stats count up */
-    $$('.stat b').forEach(b=>{ const n=+b.dataset.n, o={v:0}; gsap.to(o,{v:n,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:'#stats',start:'top 80%'},onUpdate:()=>b.textContent=Math.round(o.v)}); });
 
     /* cards reveal */
     ScrollTrigger.batch('.card',{start:'top 88%',onEnter:els=>gsap.from(els,{opacity:0,y:40,duration:.8,ease:'power2.out',stagger:.08,overwrite:true}),once:true});

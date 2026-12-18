@@ -4,5 +4,5 @@
   "big": "img/3d/neva2-hd/b{i}.webp",
   "mobile": "img/3d/neva2-m/b{i}.webp",
   "pad": 3,
-  "note": "Большой Смоленский мост через Неву (ТКР 2.4.1, лист 1), окружение — OpenStreetMap. Исходники: _kit/src/madis/blender/neva.py"
+  "note": "Большой Смоленский мост через Неву (ТКР 2.4.1, лист 1). Исходники: _kit/src/madis/blender/neva.py"
 }

@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="no-x">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>МАДИС Инжиниринг — проекты производства работ для мостов</title>
 <meta name="description" content="Проектная организация: проекты производства работ, ПОС и ТКР с сопровождением в экспертизе, СВСиУ и ВЗиС, BIM-модели для мостов, путепроводов и дорог. Волга, Кама, Нева, Волхов, Москва-река.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="author" content="Денис Стрепенюк">
 <meta property="og:title" content="МАДИС Инжиниринг — знаем, как спроектировать мост">
 <meta property="og:description" content="ППР, ПОС, СВСиУ, ВЗиС и BIM для мостов и путепроводов.">
 <meta property="og:image" content="og.jpg">
@@ -14,10 +13,17 @@
 <link rel="icon" href="img/logo-mark.png">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/forum-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Сайт ООО «МАДИС Инжиниринг». Дизайн и разработка — Денис Стрепенюк, +7 977 393-80-33 -->
 <script>
-  try { if (!sessionStorage.getItem('madis-pre') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('js-loading'); sessionStorage.setItem('madis-pre','1'); setTimeout(()=>document.documentElement.classList.remove('js-loading'),6000); } } catch(e) {}
-  document.documentElement.classList.add('js');
+  try { if (!sessionStorage.getItem('madis-pre') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('js-loading'); sessionStorage.setItem('madis-pre','1'); } } catch(e) {}
+  document.documentElement.classList.replace('no-x','js');
+  // If a script stalls, do not leave the cover or scroll lock in place.
+  setTimeout(()=>{
+    const root=document.documentElement;
+    if(!root.classList.contains('js-loading')) return;
+    root.classList.remove('js-loading');
+    if(!window.lenis) root.classList.add('no-x');
+    if(!document.querySelector('dialog[open],.lb.open')) window.lenis?.start();
+  },6000);
 </script>
 <style>
 /* Forum и Onest лежат локально в fonts/ (OFL), без запросов к Google */
@@ -382,25 +388,54 @@ section{position:relative}
 #contacts{background:var(--night);color:var(--night-ink)}
 #contacts .sec-head p{color:var(--night-mut)}
 .ct{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.form{grid-column:1 / span 7;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
-.fld{display:flex;flex-direction:column;gap:8px}
-.fld.w{grid-column:1 / -1}
-.fld label,.fld legend{font:400 13px var(--sans);color:var(--night-mut)}
-.fld input,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--night-line);color:var(--night-ink);font:300 17px var(--sans);padding:10px 0;outline:none;border-radius:0}
-.fld input:focus,.fld textarea:focus{border-bottom-color:var(--night-ink)}
-.fld textarea{min-height:90px;resize:vertical}
-fieldset.fld{border:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative}
-.chips input{position:absolute;opacity:0}
-.chips span{display:inline-block;padding:7px 14px;border:1px solid var(--night-line);border-radius:30px;font:400 14px var(--sans);color:#d5d3ce;cursor:pointer;transition:all .2s}
-.chips input:checked + span{background:var(--night-ink);color:var(--night);border-color:var(--night-ink)}
-.chips input:focus-visible + span{outline:2px solid var(--sky);outline-offset:2px}
-.form-act{grid-column:1 / -1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.form-act .pill{color:var(--night-ink)}
-.form-act .pill.solid{background:var(--night-ink);color:var(--night);border-color:var(--night-ink)}
-.form-act .pill.solid:hover{background:#fff}
-.form-act small{color:var(--night-mut);font-size:13px;max-width:330px}
+
+html{scroll-padding-top:var(--hdr)}
+@media(min-width:901px) and (max-width:1080px){
+  .ct .ct-info{grid-column:8 / -1}
+  .ct-direct{grid-column:1 / span 7}
+}
+.ct-direct{grid-column:1 / span 7;min-width:0}
+.ct-channel{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--night-line);padding:24px 0}
+.ct-channel:first-child{padding-top:0;border-top:0}
+.ct-channel small{display:block;color:#adaea9;font-size:13px;margin-bottom:6px}
+.ct-value{font:400 clamp(24px,2.1vw,32px)/1.28 var(--serif);text-decoration:none;display:block;width:fit-content}
+.ct-value:hover{text-decoration:underline;text-underline-offset:4px}
+.ct-channel .pill{-webkit-tap-highlight-color:transparent;min-width:184px;justify-content:center;flex:none;color:var(--night-ink);padding:0 20px;height:50px}
+.ct-channel .pill.solid,.ct-channel .pill:hover{background:var(--night-ink);border-color:var(--night-ink);color:var(--night)}
+.ct-channel .pill.solid:hover{background:#fff;border-color:#fff}
+.ct-channel .pill svg{width:18px;height:18px}
+.ct-channel .office-number{font:300 15px/1.6 var(--sans);color:#c3c4c6;margin-top:8px}
+.mail-picker{margin:auto;padding:26px 28px 20px;width:min(420px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #414348;border-radius:12px;background:#1c1e21;color:var(--night-ink);box-shadow:0 20px 70px #0006;overscroll-behavior:contain}
+.mail-picker:not([open]){display:none}
+.mail-picker::backdrop{background:rgba(3,8,14,.68);backdrop-filter:blur(5px)}
+.mail-picker h2{font:400 33px/1.1 var(--serif);padding-right:34px}
+.mail-picker .recipient{margin:8px 0 20px;color:#c3c4c6;font-size:16px;user-select:all;overflow-wrap:anywhere}
+.ct-channel .pill:active{opacity:.82}
+.mail-picker .dismiss{position:absolute;top:14px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.mail-picker a,.mail-picker .copy-mail{display:flex;align-items:center;justify-content:space-between;text-decoration:none;min-height:54px;border-top:1px solid #414348;gap:12px;width:100%;font:400 16px/1.3 var(--sans);text-align:left;padding:10px 0}
+.mail-picker svg{flex:none}
+.mail-picker a svg{color:#aaaeb3;width:17px}
+.mail-picker .copy-mail{color:#92d2ee}
+.mail-picker :is(a,button):hover{color:#b4e7ff}
+.mail-picker :focus-visible,.ct-direct :focus-visible{outline:2px solid #92d2ee;outline-offset:3px}
+.mail-picker [role=status]:not(:empty){font-size:14px;color:#c3c4c6;padding-top:6px}
+@media(max-width:900px){
+  .ct-direct{grid-column:1}
+  .ct-channel{padding:20px 0}
+}
+@media(max-width:540px){
+  .ct-channel{flex-direction:column;align-items:stretch;gap:14px}
+  .ct-channel .pill{width:100%}
+  .mail-picker{padding:24px 20px 12px}
+  .mail-picker h2{font-size:28px}
+}
+@media(max-height:460px){
+  .mail-picker{padding:14px 22px 10px;max-height:calc(100dvh - 16px)}
+  .mail-picker h2{font-size:26px}
+  .mail-picker .recipient{margin:4px 0 8px;font-size:14px}
+  .mail-picker .dismiss{top:6px;right:8px}
+  .mail-picker a,.mail-picker .copy-mail{min-height:44px;padding:6px 0;font-size:15px}
+}
 .ct-info{grid-column:9 / span 4;display:flex;flex-direction:column;gap:26px}
 .ct-info small{display:block;color:var(--night-mut);font-size:13px;margin-bottom:6px}
 .ct-info a,.ct-info span{font:400 24px/1.25 var(--serif);text-decoration:none;display:block}
@@ -416,9 +451,7 @@ fieldset.fld{border:0}
 .ft-row a{color:var(--night-mut)}
 @media (max-width:900px){
   .ct{grid-template-columns:1fr}
-  .form,.ct-info{grid-column:1}
-  .form{grid-template-columns:1fr}
-  .ct-info{margin-top:40px}
+  .ct-info{grid-column:1;margin-top:0}
   .ft{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
@@ -479,7 +512,6 @@ fieldset.fld{border:0}
 .sbar:not(.on){visibility:hidden}
 .no-x .hero{height:auto}
 .no-x #services{margin-top:0}
-.no-x{scroll-padding-top:var(--hdr)}
 .no-x .hdr{background:var(--night)}
 .xp-h{font-size:min(150px,calc((100vw - 2 * var(--gut)) / 13.2))}
 .no-x .xp-slot{display:none}
@@ -511,7 +543,7 @@ fieldset.fld{border:0}
   .lb-side h3{font-size:min(38px,8vw);overflow-wrap:anywhere}
   .lb-side{min-width:0}
   .lb-act .pill{white-space:normal;height:auto;min-height:44px;text-align:center;padding:8px}
-  body.at-contacts .mbar,body.editing-form .mbar{visibility:hidden}
+  body.at-contacts .mbar{visibility:hidden}
 }
 @media(max-width:415px){
   .nav{gap:6px;justify-content:space-between;padding:0 12px}
@@ -848,18 +880,18 @@ fieldset.fld{border:0}
       <h2 id="ctH" class="split">Обсудим сотрудничество</h2>
     </div>
     <div class="ct">
-      <form class="form" id="form" novalidate>
-        <div class="fld w"><label for="fName">Как к вам обращаться</label><input id="fName" name="name" autocomplete="name"></div>
-        <div class="fld w"><label for="fCt">Телефон или почта</label><input id="fCt" name="ct" autocomplete="tel"></div>
-        <div class="fld w"><label for="fMsg">Ваш запрос</label><textarea id="fMsg" name="msg"></textarea></div>
-        <div class="form-act">
-          <button class="pill solid" type="submit">Отправить письмо с запросом</button>
-          <small id="formNote">Откроется ваша почта с готовым письмом на post@madis.pro — останется приложить ТЗ.</small>
+      <div class="ct-direct">
+        <div class="ct-channel">
+          <div><small>Почта</small><a class="ct-value" data-mail-picker href="mailto:post@madis.pro?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1">post@madis.pro</a></div>
+          <a class="pill solid" href="mailto:post@madis.pro?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1" data-mail-picker><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Написать нам</a>
         </div>
-      </form>
+        <div class="ct-channel">
+          <div><small>Телефоны</small><a class="ct-value" href="tel:+79104210997">+7 (910) 421-09-97</a>
+            <a class="ct-value office-number" href="tel:+74957900992">+7 (495) 790-09-92</a></div>
+          <a class="pill" href="tel:+79104210997"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 2 5a2 2 0 0 1 2-2Z"/></svg>Позвонить</a>
+        </div>
+      </div>
       <div class="ct-info">
-        <div><small>Телефоны</small><a href="tel:+74957900992">+7 (495) 790-09-92</a><a href="tel:+79104210997">+7 (910) 421-09-97</a></div>
-        <div><small>Почта</small><a href="mailto:post@madis.pro">post@madis.pro</a></div>
         <div><small>Юридический адрес:</small> <span>г. Москва, ул. Академика Королева, д. 13, с. 1, помещ. 11/48</span></div>
         <div><small>Офис</small><span>Москва, ул. Академика Королёва, 13, стр. 1</span>
           <a class="ct-map" href="https://yandex.ru/maps/?pt=37.618427,55.819901&amp;z=17&amp;l=map" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Открыть на Яндекс Картах<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></div>
@@ -874,7 +906,7 @@ fieldset.fld{border:0}
     <div class="ft-big" aria-hidden="true">МАДИС</div>
     <div class="ft-row">
       <span>ООО «МАДИС Инжиниринг» · ИНН 9717109625 · ОГРН 1227700004113</span>
-      <span>Москва, ул. Академика Королёва, 13, стр. 1 · <a href="mailto:post@madis.pro">post@madis.pro</a></span>
+      <span>Москва, ул. Академика Королёва, 13, стр. 1 · <a data-mail-picker href="mailto:post@madis.pro?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1">post@madis.pro</a></span>
     </div>
   </div>
 </footer>
@@ -882,8 +914,20 @@ fieldset.fld{border:0}
 <div class="mbar" aria-label="Связаться">
   <a href="#contacts">Связаться</a>
   <a href="tel:+79104210997">Позвонить</a>
-  <a href="mailto:post@madis.pro">Написать</a>
+  <a data-mail-picker href="mailto:post@madis.pro?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1">Написать</a>
 </div>
+
+<dialog class="mail-picker" id="mailPicker" aria-labelledby="mailTitle" aria-describedby="mailRecipient" data-lenis-prevent>
+  <button class="dismiss" type="button" aria-label="Закрыть" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <h2 id="mailTitle">Где открыть письмо?</h2>
+  <p class="recipient" id="mailRecipient">post@madis.pro</p>
+  <a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=post%40madis.pro&amp;su=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1">Gmail<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://mail.yandex.ru/compose?mailto=mailto%3Apost%40madis.pro%3Fsubject%3D%25D0%2597%25D0%25B0%25D0%25BF%25D1%2580%25D0%25BE%25D1%2581%2520%25D1%2581%2520%25D1%2581%25D0%25B0%25D0%25B9%25D1%2582%25D0%25B0%2520%25D0%259C%25D0%2590%25D0%2594%25D0%2598%25D0%25A1">Яндекс Почта<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://e.mail.ru/compose/?to=post%40madis.pro&amp;subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1">Mail.ru<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+  <a href="mailto:post@madis.pro?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%90%D0%94%D0%98%D0%A1">Почтовое приложение<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></a>
+  <button class="copy-mail" type="button" hidden>Скопировать адрес<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M15 5V3H4v13h1"/></svg></button>
+  <p role="status"></p>
+</dialog>
 
 <div class="sbar" id="sbar" role="region" aria-label="Справка об опыте">
   <span>В справке: <b id="sbN">0</b></span>
@@ -916,9 +960,9 @@ fieldset.fld{border:0}
 <script src="js/Flip.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script>
-console.log('%cМАДИС Инжиниринг — сайт сделал Денис Стрепенюк, +7 977 393-80-33','font:14px serif');
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches ||
+  !(window.gsap && window.ScrollTrigger && window.SplitText && window.Flip && window.Lenis);
 const fine=matchMedia('(pointer: fine)').matches;
 const isMob=()=>innerWidth<=900;
 const Q=new URLSearchParams(location.search);
@@ -975,7 +1019,7 @@ function setFilter(f){
   $$('.card').forEach(c=>{ c.hidden=!match(c); });
   $('#feat-vszhm').hidden=!(f==='*'||OBJ[0].k.includes(f));
   $$('.grp').forEach(g=>{ g.hidden=!$$('.card',g).some(c=>!c.hidden); });
-  window.ScrollTrigger&&ScrollTrigger.refresh();
+  !reduce&&ScrollTrigger.refresh();
 }
 $$('#flt button').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.f)));
 $$('[data-filter]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.filter)));
@@ -1021,7 +1065,7 @@ function openLb(o,srcImg){
   const B=o.big||big; $('#lbAdd').style.display=OBJ.includes(o)?'':'none';
   $('#lbTags').innerHTML=tagLabel(o).map(k=>`<span class="code">${k}</span>`).join('');
   $('#lbTh').innerHTML=o.im.length>1?o.im.map((n,i)=>`<button type="button" data-n="${n}" aria-current="${i===0}" aria-label="Фото ${i+1}"><img src="${src(n,800)}" alt=""></button>`).join(''):'';
-  $('#lbAsk').onclick=()=>{closeLb(); const f=$('#fObj'); if(f && !f.value) f.value='Похожий на: '+o.t;};
+  $('#lbAsk').onclick=closeLb;
   lbImg.src=B(o.im[0]); lbImg.alt=o.t;
   lb.hidden=false; lb.classList.add('open'); window.lenis&&lenis.stop(); document.body.style.overflow='hidden';
   syncPicked();
@@ -1058,9 +1102,9 @@ $$('[data-lb]').forEach(f=>{ f.tabIndex=0; f.setAttribute('role','button');
   f.addEventListener('click',go); f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go()} }); });
 
 /* ---------------- trays ---------------- */
-document.addEventListener('toggle',()=>window.ScrollTrigger&&ScrollTrigger.refresh(),true); // pinned sections below must re-measure
+document.addEventListener('toggle',()=>!reduce&&ScrollTrigger.refresh(),true); // pinned sections below must re-measure
 
-/* Keep the mobile action bar clear of the form and short landscape screens. */
+/* Keep the mobile action bar clear of the contacts and short landscape screens. */
 if(window.IntersectionObserver){
   const sections=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -1070,17 +1114,45 @@ if(window.IntersectionObserver){
   sections.observe($('#contacts'));
   sections.observe($('.hero'));
 }
-$('#form').addEventListener('focusin',()=>document.body.classList.add('editing-form'));
-$('#form').addEventListener('focusout',()=>document.body.classList.remove('editing-form'));
 
-/* ---------------- form → mailto ---------------- */
-$('#form').addEventListener('submit',e=>{
-  e.preventDefault(); const f=e.target; const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
-  if(!v('ct')){ $('#formNote').textContent='Оставьте телефон или почту — иначе нам некуда ответить.'; $('#fCt').focus(); return; }
-  const body=`Здравствуйте!\n\nИмя: ${v('name')}\nКонтакт: ${v('ct')}\n\n${v('msg')}\n\n(ТЗ прикладываю к письму)`;
-  location.href='mailto:post@madis.pro?subject='+encodeURIComponent('Запрос с сайта')+'&body='+encodeURIComponent(body);
-  $('#formNote').textContent='Письмо готово в вашей почте — приложите ТЗ и отправьте.';
-});
+/* Contacts: only the chosen mail service receives the company address and subject. */
+const picker=$('#mailPicker');
+if(typeof picker.showModal==='function'){
+  const recipient=$('.recipient',picker), status=$('[role=status]',picker);
+  $$('[data-mail-picker]').forEach(link=>{
+    link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-controls',picker.id);
+    link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+      event.preventDefault();
+      status.textContent='';
+      picker.showModal();
+      picker.scrollTop=0;
+      window.lenis?.stop();
+    });
+  });
+  picker.addEventListener('close',()=>window.lenis?.start());
+  $('.dismiss',picker).onclick=()=>picker.close();
+  picker.addEventListener('click',event=>{
+    if(event.target!==picker) return;
+    const r=picker.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) picker.close();
+  });
+  const copyButton=$('.copy-mail',picker);
+  copyButton.hidden=false;
+  copyButton.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(recipient.textContent.trim());
+      status.textContent='Адрес скопирован';
+    }catch{
+      const range=document.createRange(), selection=window.getSelection();
+      range.selectNodeContents(recipient);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent='Адрес выделен. Выберите «Копировать» на устройстве.';
+    }
+  };
+}
 
 /* ---------------- 3D bridge slot ---------------- */
 /* frames[i]: ImageBitmap = распакован, 0 = распаковывается, null/пусто = нет. Рисуем только готовые ImageBitmap:
@@ -1113,7 +1185,7 @@ function want(c){
   if(best>=0) ask(best);
   for(let d=0;d<=WIN;d++){ ask(c+d); ask(c-d); }
 }
-fetch('img/3d/bridge.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{
+if(!reduce && !navigator.connection?.saveData) fetch('img/3d/bridge.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{
   if(!m||!m.frames||!window.createImageBitmap) return;
   /* 2560 px — только на больших экранах: уменьшение кадра больше чем в ~1,7 раза на каждом кадре прокрутки даёт рывки (кадры ПК 16:9) */
   const big=m.big&&Math.max(innerWidth,innerHeight*16/9)*Math.min(devicePixelRatio||1,2)>1700;
@@ -1157,8 +1229,9 @@ function intro(){
 }
 
 if(!reduce){
+  document.documentElement.classList.remove('no-x');
   gsap.registerPlugin(ScrollTrigger,SplitText,Flip);
-  const lenis=new Lenis({autoRaf:false,anchors:{offset:-(isMob()?104:76)}});
+  const lenis=new Lenis({autoRaf:false,anchors:true});
   window.lenis=lenis;
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
@@ -1225,8 +1298,20 @@ if(!reduce){
     gsap.from('.logos li',{opacity:0,y:20,duration:.6,stagger:.04,ease:'power2.out',scrollTrigger:{trigger:'.logos',start:'top 85%'}});
     gsap.from('.ft-big',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'.ft',start:'top bottom',end:'bottom bottom',scrub:true}});
 
-    addEventListener('load',()=>ScrollTrigger.refresh());
-    ScrollTrigger.refresh();
+    // Pinned sections change the initial position of a direct link to Contacts.
+    function refreshLayout(){
+      ScrollTrigger.refresh();
+      if(location.hash==='#contacts'){
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          if(location.hash==='#contacts' && !lenis.isTouching){
+            $('#contacts').scrollIntoView({block:'start',behavior:'instant'});
+            lenis.resize();
+          }
+        }));
+      }
+    }
+    if(document.readyState==='complete') refreshLayout();
+    else { ScrollTrigger.refresh(); addEventListener('load',refreshLayout,{once:true}); }
   });
 } else {
   document.documentElement.classList.add('no-x');

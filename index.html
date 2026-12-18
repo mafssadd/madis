@@ -201,7 +201,7 @@ section{position:relative}
 .xp-h{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;padding:0 var(--gut);font:400 clamp(46px,8.2vw,150px)/.96 var(--serif);text-transform:uppercase;pointer-events:none}
 .xp-h span{display:block;white-space:nowrap}
 .xp-h .l2{color:var(--ink)}
-.xp-h .l1,.xp-h .l3{color:#a7abae}
+.xp-h .l1,.xp-h .l3{color:#83888c}
 .xp-h .l2{display:flex;align-items:center;gap:.25em}
 .xp-slot{display:inline-block;width:3em;height:.92em;flex:none}
 .xp-media{position:absolute;inset:0;z-index:1;clip-path:inset(40% 30% 40% 52% round 6px)}
@@ -475,6 +475,78 @@ fieldset.fld{border:0}
   .hero-title .l2 b{animation:none}
   .hero-title .l2 b:first-child{opacity:1}
 }
+/* Читаемость при малой высоте экрана и без анимации */
+.sbar:not(.on){visibility:hidden}
+.no-x .hero{height:auto}
+.no-x #services{margin-top:0}
+.no-x{scroll-padding-top:var(--hdr)}
+.no-x .hdr{background:var(--night)}
+.xp-h{font-size:min(150px,calc((100vw - 2 * var(--gut)) / 13.2))}
+.no-x .xp-slot{display:none}
+.hero-lead{text-shadow:0 1px 5px #000}
+@media (min-width:901px) and (max-width:1180px){
+  .hero-foot{flex-direction:column;align-items:stretch;gap:14px}
+  .hero-lead{max-width:720px}
+  .quick{flex:none;margin:0}
+  .quick a{padding:10px}
+  .svc h3{font-size:clamp(22px,2.4vw,27px)}
+  .feat-head h3{font-size:2.9vw}
+}
+@media (max-width:900px){
+  .hdr{height:var(--hdr)}
+  .nav{background:transparent}
+  .xp-h{font-size:min(64px,calc((100vw - 2 * var(--gut)) / 12.2))}
+  .hero-title{z-index:1;text-shadow:0 1px 6px #000}
+  .hero-foot{background:linear-gradient(transparent,rgba(8,12,20,.62) 35%,rgba(8,12,20,.4));padding-top:10px}
+  .hero-line{bottom:100%}
+  .quick a{padding:9px}
+  .quick b{font-size:clamp(15px,4.35vw,18px)}
+  .hero-lead{font-size:clamp(13px,3.7vw,14.5px);line-height:1.42;max-width:640px}
+  .hero-title{font-size:min(10vw,6.6dvh)}
+  .feat-head h3{font-size:min(32px,8.35vw)}
+  .feat-head,.feat-nums,.feat-nums>div{min-width:0}
+  .feat-nums dt{font-size:min(34px,6.85vw)}
+  .feat-nums dd{overflow-wrap:anywhere}
+  .hero-title .l2{min-height:1.9em}
+  .lb-side h3{font-size:min(38px,8vw);overflow-wrap:anywhere}
+  .lb-side{min-width:0}
+  .lb-act .pill{white-space:normal;height:auto;min-height:44px;text-align:center;padding:8px}
+  body.at-contacts .mbar,body.editing-form .mbar{visibility:hidden}
+}
+@media(max-width:415px){
+  .nav{gap:6px;justify-content:space-between;padding:0 12px}
+  .nav a{font-size:clamp(12px,3.55vw,14px)}
+}
+@media(max-width:900px) and (max-height:680px){
+  .hero-title{top:calc(var(--hdr) + 10px);font-size:min(9vw,6.2dvh)}
+  .hero-foot{gap:8px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .quick a{padding:7px 8px}
+  .hero-lead{font-size:13px;line-height:1.35}
+}
+@media(max-width:900px) and (orientation:landscape), (min-width:540px) and (max-width:900px) and (max-height:740px){
+  .hero-title{font-size:min(7vw,9dvh);top:calc(var(--hdr) + 6px);background:#0b101980}
+  .hero-title .l2{min-height:0}
+  .quick{grid-template-columns:repeat(4,1fr)}
+  .quick b{font-size:clamp(14px,2.25vw,17px)}
+  .hero-foot{background:linear-gradient(transparent,#0b1019d9 20%)}
+  .hero-lead{max-width:none}
+}
+@media(max-width:900px) and (max-height:520px){
+  .hero-lead,.hero-line{display:none}
+  .hero-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.at-hero .mbar{visibility:hidden}
+  .hero-title{font-size:min(8.6vw,9dvh)}
+}
+@media(max-width:480px) and (max-height:420px){
+  .hero-title{font-size:min(8.3vw,7.5dvh)}
+  .quick b{font-size:13px}
+}
+@media(min-width:901px) and (max-aspect-ratio:3/1){
+  .hero-foot{background:linear-gradient(transparent,rgba(9,12,18,.64) 45%);padding-top:12px}
+}
+@media(min-width:901px) and (min-aspect-ratio:19/10){
+  .hero-title{font-size:min(7.9vw,13dvh);z-index:1;text-shadow:0 2px 6px #000}
+}
 </style>
 </head>
 <body>
@@ -485,7 +557,7 @@ fieldset.fld{border:0}
   <div class="hdr-row">
     <a class="logo" href="#top" aria-label="МАДИС Инжиниринг — в начало">
       <img src="img/logo-mark.png" alt="" width="471" height="307">
-      <span><b>МАДИС</b><small>Инжиниринг</small></span>
+      <span><b>МАДИС</b> <small>Инжиниринг</small></span>
     </a>
     <nav class="nav" aria-label="Разделы">
       <a href="#services">Услуги</a>
@@ -543,7 +615,7 @@ fieldset.fld{border:0}
       <li id="svc-pos">
         <h3>Проектная документация</h3>
         <div class="svc-b">
-          <p>Разработка проектной документации в соответствии с постановлением Правительства РФ № 87 (от 16.02.2008) с сопровождением в органах экспертизы: ФАУ «Главгосэкспертиза России», ГАУ «Мосгосэкспертиза», региональных и негосударственных экспертизах.</p>
+          <p>Разработка проектной документации в соответствии с постановлением Правительства РФ от 16.02.2008 № 87 с сопровождением в ФАУ «Главгосэкспертиза России», ГАУ «Мосгосэкспертиза», а также в региональных и негосударственных экспертных организациях.</p>
         </div>
       </li>
       <li id="svc-rd">
@@ -555,14 +627,14 @@ fieldset.fld{border:0}
       <li id="svc-arch">
         <h3>Архитектурно-градостроительные решения</h3>
         <div class="svc-b">
-          <p>Разработка альбомов АГР с сопровождением согласования на рабочей группе главного архитектора города Москвы.</p>
+          <p>Разработка альбомов АГР и сопровождение их согласования на заседании рабочей группы главного архитектора города Москвы.</p>
           <details class="tray">
             <summary>Подробнее</summary>
           <ul>
-            <li>презентация с вариантами архитектурного облика проектируемых объектов</li>
-            <li>сопровождение согласования варианта на рабочей группе главного архитектора Москвы</li>
-            <li>буклет АГР согласованного варианта</li>
-            <li>сопровождение процедуры согласования</li>
+            <li>презентация с вариантами архитектурного облика проектируемых объектов;</li>
+            <li>сопровождение согласования варианта на заседании рабочей группы главного архитектора Москвы;</li>
+            <li>буклет АГР согласованного варианта;</li>
+            <li>сопровождение процедуры согласования.</li>
           </ul>
           </details>
         </div>
@@ -580,14 +652,14 @@ fieldset.fld{border:0}
           <details class="tray">
             <summary>Подробнее</summary>
           <ul>
-            <li>устройство фундаментов опор</li>
-            <li>сооружение опор</li>
-            <li>монтаж пролётного строения</li>
-            <li>надвижка пролётного строения</li>
-            <li>опускание пролётного строения на опорные части</li>
-            <li>работа с плавсредств: подача, подъём и опускание пролётов</li>
-            <li>монтаж и демонтаж СВСиУ</li>
-            <li>технологические регламенты</li>
+            <li>устройство фундаментов опор;</li>
+            <li>сооружение опор;</li>
+            <li>монтаж пролётного строения;</li>
+            <li>надвижка пролётного строения;</li>
+            <li>опускание пролётного строения на опорные части;</li>
+            <li>работа с плавсредств: подача, подъём и опускание пролётов;</li>
+            <li>монтаж и демонтаж СВСиУ;</li>
+            <li>технологические регламенты.</li>
           </ul>
           </details>
         </div>
@@ -595,20 +667,19 @@ fieldset.fld{border:0}
       <li id="svc-agr">
         <h3>Согласования</h3>
         <div class="svc-b">
-          <p>Согласование документации с заинтересованными службами, в том числе:</p>
+          <p>Согласование документации с заинтересованными службами, получение разрешений и технических условий.</p>
           <details class="tray">
             <summary>Подробнее</summary>
           <ul>
-            <li>ФАУ «Главгосэкспертиза России»</li>
-            <li>ГАУ «Мосгосэкспертиза»</li>
-            <li>ОАО «РЖД»: акты-допуски, наряды-допуски</li>
-            <li>ГКУ «Организатор перевозок»</li>
-            <li>Департамент транспорта Москвы</li>
-            <li>МОЭК, Россети, Мосводоканал, Мосгаз</li>
-            <li>Департамент культурного наследия</li>
-            <li>Департамент природопользования и охраны окружающей среды</li>
-            <li>Префектуры и управы</li>
-            <li>получение разрешений и технических условий</li>
+            <li>ФАУ «Главгосэкспертиза России»;</li>
+            <li>ГАУ «Мосгосэкспертиза»;</li>
+            <li>ОАО «РЖД»: акты-допуски, наряды-допуски;</li>
+            <li>ГКУ «Организатор перевозок»;</li>
+            <li>Департамент транспорта Москвы;</li>
+            <li>МОЭК, Россети, Мосводоканал, Мосгаз;</li>
+            <li>Департамент культурного наследия;</li>
+            <li>Департамент природопользования и охраны окружающей среды;</li>
+            <li>Префектуры и управы.</li>
           </ul>
           </details>
         </div>
@@ -620,11 +691,11 @@ fieldset.fld{border:0}
           <details class="tray">
             <summary>Подробнее</summary>
           <ul>
-            <li>проектная документация в соответствии с постановлением Правительства Москвы № 1013-ПП</li>
-            <li>натурные обследования территорий</li>
-            <li>согласование с ресурсоснабжающими организациями</li>
-            <li>получение разрешений и технических условий</li>
-            <li>авторский надзор на объекте во время работ</li>
+            <li>проектная документация в соответствии с постановлением Правительства Москвы от 15.12.2017 № 1013-ПП;</li>
+            <li>натурные обследования территорий;</li>
+            <li>согласование с ресурсоснабжающими организациями;</li>
+            <li>получение разрешений и технических условий;</li>
+            <li>авторский надзор на объекте во время работ.</li>
           </ul>
           </details>
         </div>
@@ -650,26 +721,26 @@ fieldset.fld{border:0}
       </div>
       <button class="feat-fig card-fig" type="button" data-open="konc" aria-label="Открыть: Скоростная магистраль"><img src="img/konc-1600.webp" srcset="img/konc-800.webp 800w, img/konc-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Визуализация развязки с эстакадами над железной дорогой и магистралью" loading="lazy"></button>
       <dl class="feat-nums">
-        <div><dt>1&nbsp;606 свай</dt><dd>искусственных сооружений, в том числе буронабивных: 1&nbsp;228 под опоры эстакады и съездов, 378 под подпорные стены</dd></div>
-        <div><dt>18&nbsp;134 т</dt><dd>металлоконструкций пролётных строений — по массе больше двух Эйфелевых башен</dd></div>
+        <div><dt>1&nbsp;606 свай</dt><dd>искусственных сооружений, в том числе буронабивных: 1&nbsp;228 — под опоры эстакады и съездов, 378 — под подпорные стены.</dd></div>
+        <div><dt>18&nbsp;134 т</dt><dd>металлоконструкций пролётных строений — по массе больше двух Эйфелевых башен.</dd></div>
         <div><dt>5</dt><dd>пересечений с действующими МЦК, МЦД и городскими магистралями — работы в технологические окна.</dd></div>
-        <div><dt>Согласование</dt><dd>получено положительное заключение экспертизы, документация согласована в службах ОАО «РЖД», ГУП «Московский метрополитен», ГБУ «Гормост» и других</dd></div>
+        <div><dt>Согласование</dt><dd>Получено положительное заключение экспертизы. Документация согласована в службах ОАО «РЖД», ГУП «Московский метрополитен», ГБУ «Гормост» и других.</dd></div>
       </dl>
     </article>
 
     <article class="feat" id="feat-vszhm">
       <div class="feat-head">
-        <small>Высокоскоростная магистраль · 2 этап, участок Великий Новгород — Валдай</small>
+        <small>Высокоскоростная магистраль · 2-й этап, участок Великий Новгород — Валдай</small>
         <h3>ВСМ Санкт-Петербург — Москва</h3>
         <p>Разработка ПОС, включая СВСиУ, для 30 искусственных сооружений с сопровождением в ФАУ «Главгосэкспертиза России».</p>
         <div class="card-foot"><span class="code">ПОС</span><span class="code">СВСиУ</span><button class="add" type="button" aria-pressed="false" data-add="vszhm">+ в справку</button></div>
       </div>
       <button class="feat-fig card-fig" type="button" data-open="vszhm" aria-label="Открыть чертежи ВСМ"><img src="img/vsm-photo-1600.webp" srcset="img/vsm-photo-800.webp 800w, img/vsm-photo-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Строительство эстакады ВСМ Санкт-Петербург — Москва: монтаж пролётных строений на опорах" loading="lazy"></button>
       <dl class="feat-nums">
-        <div><dt>30 ИССО</dt><dd>мосты и эстакады на участке трассы около 95 км</dd></div>
-        <div><dt>843 опоры</dt><dd>ограждения котлованов и СВСиУ для каждой опоры</dd></div>
-        <div><dt>26,9 км</dt><dd>суммарная длина искусственных сооружений</dd></div>
-        <div><dt>6,1 км</dt><dd>самое длинное ИССО — 188 опор</dd></div>
+        <div><dt>30 ИССО</dt><dd>мосты и эстакады на участке трассы длиной около 95 км.</dd></div>
+        <div><dt>843 опоры</dt><dd>ограждения котлованов и СВСиУ для каждой опоры.</dd></div>
+        <div><dt>26,9 км</dt><dd>суммарная длина искусственных сооружений.</dd></div>
+        <div><dt>6,1 км</dt><dd>самое длинное ИССО — 188 опор.</dd></div>
       </dl>
     </article>
 
@@ -677,7 +748,7 @@ fieldset.fld{border:0}
       <div class="feat-head">
         <small>Санкт-Петербург · створ Б. Смоленского пр. — ул. Коллонтай</small>
         <h3>Мост через Неву</h3>
-        <p>Разработка комплексного ППР на сооружение моста, в том числе монтаж блоков пролётного строения с плавучих систем.</p>
+        <p>Разработка комплексного ППР на сооружение моста, включая монтаж блоков пролётного строения с плавучих систем.</p>
         <blockquote class="feat-quote"><p>«Выражаем благодарность работникам и руководству ООО „МАДИС Инжиниринг“ за оказанное содействие и техническую поддержку».</p><cite>Благодарственное письмо АО «Дороги и мосты» (Мостоотряд-99) от 24.11.2025 — после сплава и подъёма разводного пролётного строения Большого Смоленского моста</cite></blockquote>
       </div>
       <button class="feat-fig card-fig" type="button" data-open="neva" aria-label="Открыть: Мост через Неву"><img src="img/neva-1600.webp" srcset="img/neva-800.webp 800w, img/neva-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Монтаж блоков пролётного строения моста через Неву с плавучих систем" loading="lazy"></button>
@@ -690,10 +761,10 @@ fieldset.fld{border:0}
       </div>
       <figure class="feat-fig feat-photo" data-lb="blag-1"><img src="img/blag-6-1600.webp" srcset="img/blag-6-800.webp 800w, img/blag-6-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" alt="Визуализация благоустройства жилого квартала: дворы, площадки, озеленение" loading="lazy"></figure>
       <dl class="feat-nums">
-        <div><dt>436 га</dt><dd>общая площадь реализованных объектов благоустройства</dd></div>
-        <div><dt>160 га</dt><dd>по программе «Развитие городской среды»</dd></div>
-        <div><dt>126 га</dt><dd>обустройство районов Восточного административного округа</dd></div>
-        <div><dt>34</dt><dd>организации и ведомства, с которыми работали над согласованием документации по благоустройству</dd></div>
+        <div><dt>436 га</dt><dd>общая площадь реализованных объектов благоустройства.</dd></div>
+        <div><dt>160 га</dt><dd>по программе «Развитие городской среды».</dd></div>
+        <div><dt>126 га</dt><dd>обустройство районов Восточного административного округа.</dd></div>
+        <div><dt>34</dt><dd>организации и ведомства, с которыми работали над согласованием документации по благоустройству.</dd></div>
       </dl>
     </article>
 
@@ -715,14 +786,14 @@ fieldset.fld{border:0}
     <div class="steps" id="steps">
       <div class="steps-line"><i id="stepsLine"></i></div>
       <div class="step"><b>01</b><h3>Исходные данные</h3><p>Изучаем рабочую документацию, ПОС и условия площадки. Узнаём, какая техника и плавсредства есть у подрядчика.</p></div>
-      <div class="step"><b>02</b><h3>Технология</h3><p>Сравниваем способы: надвижка, монтаж краном, с воды. Считаем временные опоры, строповку, нагрузки от техники.</p></div>
+      <div class="step"><b>02</b><h3>Технология</h3><p>Сравниваем способы монтажа: надвижку, монтаж краном и монтаж с воды. Считаем временные опоры, строповку, нагрузки от техники.</p></div>
       <div class="step"><b>03</b><h3>Документ</h3><p>Графическая часть по этапам и пояснительная записка: ППР, ППРк, СВСиУ, ВЗиС, ПОС.</p></div>
       <div class="step"><b>04</b><h3>Согласования</h3><p>Проводим проект через экспертизу и владельцев сетей и дорог: железные дороги, Мосгортранс, Департамент транспорта.</p></div>
-      <div class="step"><b>05</b><h3>Сопровождение</h3><p>Отвечаем на замечания, корректируем решения под реальную обстановку на объекте.</p></div>
+      <div class="step"><b>05</b><h3>Сопровождение</h3><p>Отвечаем на замечания и корректируем решения под реальную обстановку на объекте.</p></div>
     </div>
 
     <div class="agree" id="agree">
-      <h3>Согласовываем с</h3>
+      <h3>С кем согласовываем</h3>
       <ul>
         <li>Владельцы железнодорожной инфраструктуры<small>ППР в полосе отвода, акты-допуски, наряды-допуски</small></li>
         <li>ГКУ «Организатор перевозок»<small>проекты производства работ</small></li>
@@ -752,7 +823,7 @@ fieldset.fld{border:0}
         <li><span class="lg" style="background:#ebe0d7"><img src="img/logos/stroyproekt-nps.webp" alt="АО «Институт „Стройпроект“»" loading="lazy"></span><small>АО «Институт „Стройпроект“»</small></li>
         <li><span class="lg" style="background:#d1d4d7"><img src="img/logos/misk.webp" alt="АО «МИСК»" loading="lazy"></span><small>АО «МИСК»</small></li>
         <li><span class="lg" style="background:#e2e1de"><img src="img/logos/transproekt.webp" alt="ООО «Транспроект»" loading="lazy"></span><small>ООО «Транспроект»</small></li>
-        <li><span class="lg" style="background:#d8dbde"><img src="img/logos/icmit.webp" alt="ООО «ИЦ «МиТ»" loading="lazy"></span><small>ООО «ИЦ «МиТ»</small></li>
+        <li><span class="lg" style="background:#d8dbde"><img src="img/logos/icmit.webp" alt="ООО «ИЦ „МиТ“»" loading="lazy"></span><small>ООО «ИЦ „МиТ“»</small></li>
         <li><span class="lg" style="background:#dadbde"><img src="img/logos/gorinzhproekt.webp" alt="ООО «Горинжпроект-М»" loading="lazy"></span><small>ООО «Горинжпроект-М»</small></li>
         <li><span class="lg" style="background:#d2d4d8"><img src="img/logos/geoproekt.webp" alt="ООО «Гео-Проект»" loading="lazy"></span><small>ООО «Гео-Проект»</small></li>
         <li><span class="lg" style="background:#d3d5d8"><img src="img/logos/soyuzdorproekt.webp" alt="АО «Союздорпроект»" loading="lazy"></span><small>АО «Союздорпроект»</small></li>
@@ -789,7 +860,7 @@ fieldset.fld{border:0}
       <div class="ct-info">
         <div><small>Телефоны</small><a href="tel:+74957900992">+7 (495) 790-09-92</a><a href="tel:+79104210997">+7 (910) 421-09-97</a></div>
         <div><small>Почта</small><a href="mailto:post@madis.pro">post@madis.pro</a></div>
-        <div><small>Юридический адрес:</small> <span>г. Москва, ул. Академика Королева, д.13, с.1, помещ. 11/48</span></div>
+        <div><small>Юридический адрес:</small> <span>г. Москва, ул. Академика Королева, д. 13, с. 1, помещ. 11/48</span></div>
         <div><small>Офис</small><span>Москва, ул. Академика Королёва, 13, стр. 1</span>
           <a class="ct-map" href="https://yandex.ru/maps/?pt=37.618427,55.819901&amp;z=17&amp;l=map" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Открыть на Яндекс Картах<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></div>
       </div>
@@ -854,15 +925,15 @@ const Q=new URLSearchParams(location.search);
 
 /* ---------------- data ---------------- */
 const OBJ=[
- {id:'vszhm',g:'feat',t:'ВСМ Санкт-Петербург — Москва',pl:'ВСМ Санкт-Петербург — Москва · 2 этап, участок Великий Новгород — Валдай',k:['ПОС','СВСиУ'],tx:'Разработка ПОС, включая СВСиУ: 30 искусственных сооружений, 843 опоры, 26,9 км. Ограждения котлованов, временные рабочие мосты, схемы монтажа пролётных строений — в том числе ж/б балок L = 32,6 м массой 698,5 т краном грузоподъёмностью 900 т.',im:['vszhm','vszhm-2','vszhm-3','vszhm-4','vszhm-kotl']},
+ {id:'vszhm',g:'feat',t:'ВСМ Санкт-Петербург — Москва',pl:'ВСМ Санкт-Петербург — Москва · 2-й этап, участок Великий Новгород — Валдай',k:['ПОС','СВСиУ'],tx:'Разработка ПОС, включая СВСиУ: 30 искусственных сооружений, 843 опоры, 26,9 км. Ограждения котлованов, временные рабочие мосты, схемы монтажа пролётных строений — в том числе ж/б балок L = 32,6 м массой 698,5 т краном грузоподъёмностью 900 т.',im:['vszhm','vszhm-2','vszhm-3','vszhm-4','vszhm-kotl']},
  {id:'konc',g:'feat',t:'Скоростная магистраль',pl:'Москва · дорога от Ленинградского шоссе до 3-й Магистральной улицы',k:['ПОС','ТКР'],tx:'Разработка ПОС и ТКР на искусственные сооружения с сопровождением в ГАУ «Мосгосэкспертиза».',im:['konc']},
- {id:'neva',g:'most',t:'Мост через Неву',pl:'Санкт-Петербург · створ Б. Смоленского пр. — ул. Коллонтай',k:['ППР'],tx:'Новая транспортная магистраль с мостом через Неву, 1-й и 2-й этапы. Разработка комплексного ППР на сооружение моста, в том числе монтаж блоков пролётного строения с плавучих систем.',im:['neva','neva-2']},
- {id:'kama',g:'most',t:'Мост через Каму, Пермь',pl:'Северный ж/д обход Перми · 5-й этап',k:['ППР'],tx:'Мостовой переход через Каму на северном железнодорожном обходе Перми. Разработка комплексного ППР на сооружение моста, в том числе надвижка пролётного строения.',im:['kama','kama-2']},
+ {id:'neva',g:'most',t:'Мост через Неву',pl:'Санкт-Петербург · створ Б. Смоленского пр. — ул. Коллонтай',k:['ППР'],tx:'Новая транспортная магистраль с мостом через Неву, 1-й и 2-й этапы. Разработка комплексного ППР на сооружение моста, включая монтаж блоков пролётного строения с плавучих систем.',im:['neva','neva-2']},
+ {id:'kama',g:'most',t:'Мост через Каму, Пермь',pl:'Северный ж/д обход Перми · 5-й этап',k:['ППР'],tx:'Мостовой переход через Каму на северном железнодорожном обходе Перми. Разработка комплексного ППР на сооружение моста, включая надвижку пролётного строения.',im:['kama','kama-2']},
  {id:'m12',g:'most',t:'Мост через Волгу, М-12',pl:'Трасса М-12 «Восток»',k:['ППР'],tx:'Разработка комплексного ППР на строительство моста через Волгу.',im:['m12','m12-2']},
  {id:'m11',g:'most',t:'Мост через Волгу, М-11',pl:'Трасса М-11 «Нева» · Тверская область',k:['ППР'],tx:'Разработка комплексного ППР на строительство моста через Волгу, включая продольную надвижку пролётного строения.',im:['m11','m11-2']},
  {id:'volhov',g:'most',t:'Мост через Волхов',pl:'Трасса М-10 «Россия» · Новгородская область',k:['ППР'],tx:'Разработка комплексного ППР на капитальный ремонт моста: этапы демонтажа блоков пролётного строения с воды.',im:['volhov','volhov-2']},
  {id:'nkamsk',g:'most',t:'Мост через Каму, Нижнекамск',pl:'Обход города Нижнекамска',k:['Техрегламент'],tx:'Технологический регламент на работу флота и якорных устройств для сооружения русловых опор, СВСиУ для сооружения опор, перевозка бурового оборудования.',im:['nkamsk','nkamsk-2']},
- {id:'myas',g:'most',t:'Мост через Москву-реку',pl:'Москва · створ улицы Мясищева',k:['BIM','ППР','СВСиУ'],tx:'Цифровая информационная (BIM) модель автомобильной дороги и искусственных сооружений. ППР на замыкание пролётного строения и СВСиУ для него.',im:['myas','myas-2']},
+ {id:'myas',g:'most',t:'Мост через Москву-реку',pl:'Москва · створ улицы Мясищева',k:['BIM','ППР','СВСиУ'],tx:'Цифровая информационная модель (BIM) автомобильной дороги и искусственных сооружений. ППР на замыкание пролётного строения и СВСиУ для него.',im:['myas','myas-2']},
  {id:'zlat',g:'most',t:'Велопешеходный мост, Златоуст',pl:'Челябинская область',k:['ПОС','ТКР'],tx:'Проектная документация: разделы ПОС и ТКР с сопровождением в экспертизе.',im:['zlat','zlat-2'],d:1},
  {id:'m4',g:'most',t:'Мост через Малый Зеленчук',pl:'Трассы М-4 «Дон» и Р-217 «Кавказ»',k:['ПОС','СВСиУ'],tx:'Раздел ПОС, включая снос и СВСиУ.',im:['m4'],d:1},
  {id:'r22',g:'put',t:'Путепроводы на Р-22',pl:'Трасса Р-22 «Каспий»',k:['ППР','ПОС'],tx:'Разработка комплексного ППР на строительство путепроводов и корректировка проектной документации с сопровождением в Главгосэкспертизе.',im:['r22','r22-2']},
@@ -871,10 +942,10 @@ const OBJ=[
  {id:'tzhk',g:'put',t:'Путепроводы ООО «ТЖК»',pl:'Объекты железнодорожной инфраструктуры',k:['ПОС'],tx:'ПОС и ТКР на путепроводы с сопровождением в Главгосэкспертизе.',im:['tzhk'],d:1},
  {id:'m04',g:'put',t:'Путепроводы на М-04',pl:'Знаменка — Луганск — Изварино',k:['СВСиУ'],tx:'Рабочая документация раздела «ВЗиС» для капремонта путепроводов.',im:['m04'],d:1,vz:1},
  {id:'svh',g:'put',t:'Северо-Восточная хорда, эстакады А и Б',pl:'Москва',k:['ППР','СВСиУ'],tx:'ППР на монтаж пролётных строений и опускание их на опорные части, СВСиУ для сооружения пролётных строений.',im:['svh'],d:1},
- {id:'m1',g:'dor',t:'Развязка на 59 км М-1',pl:'Трасса М-1 «Беларусь» · у парка «Патриот»',k:['СВСиУ'],tx:'Рабочая документация раздела «ВЗиС» для строительства развязки.',im:['m1','m1-2'],vz:1},
+ {id:'m1',g:'dor',t:'Развязка на 59-м км М-1',pl:'Трасса М-1 «Беларусь» · у парка «Патриот»',k:['СВСиУ'],tx:'Рабочая документация раздела «ВЗиС» для строительства развязки.',im:['m1','m1-2'],vz:1},
  {id:'tpu',g:'dor',t:'Улично-дорожная сеть ТПУ «Сити»',pl:'Москва',k:['ПОС','BIM'],tx:'ПОС для транспортного обслуживания ТПУ «Сити» с сопровождением в Мосгосэкспертизе, ЦИММ-модель.',im:['tpu']},
  {id:'yuvh',g:'dor',t:'Юго-Восточная хорда',pl:'Москва · от Павелецкого направления МЖД до МКАД',k:['ПОС','СВСиУ'],tx:'Улично-дорожная сеть с искусственными сооружениями и переустройством коммуникаций. Разделы ПОС, ТКР, СВСиУ с сопровождением в Мосгосэкспертизе.',im:['yuvh'],d:1},
- {id:'poch',g:'dor',t:'Террасный парк в Почаинском овраге',pl:'Нижний Новгород',k:['ПОС','СВСиУ'],tx:'ПОС и СВСиУ, проектная и рабочая документация, с сопровождением в региональной экспертизе.',im:['poch'],d:1},
+ {id:'poch',g:'dor',t:'Террасный парк в Почаинском овраге',pl:'Нижний Новгород',k:['ПОС','СВСиУ'],tx:'ПОС и СВСиУ, проектная и рабочая документация с сопровождением в региональной экспертизе.',im:['poch'],d:1},
  {id:'kut',g:'dor',t:'Дублёр Кутузовского проспекта',pl:'Москва · от Молодогвардейской развязки до ММДЦ «Москва-Сити»',k:['ППР'],tx:'Проекты производства работ на сооружение опор: строительный генеральный план, шпунтовые ограждения котлованов, схемы строповки.',im:['kut'],d:1},
  {id:'sol',g:'dor',t:'Солнцево — Бутово',pl:'Москва',k:['ППР'],tx:'Проект производства работ.',im:['sol'],d:1},
 ];
@@ -988,6 +1059,19 @@ $$('[data-lb]').forEach(f=>{ f.tabIndex=0; f.setAttribute('role','button');
 
 /* ---------------- trays ---------------- */
 document.addEventListener('toggle',()=>window.ScrollTrigger&&ScrollTrigger.refresh(),true); // pinned sections below must re-measure
+
+/* Keep the mobile action bar clear of the form and short landscape screens. */
+if(window.IntersectionObserver){
+  const sections=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      document.body.classList.toggle(entry.target.id==='contacts'?'at-contacts':'at-hero',entry.isIntersecting);
+    }
+  });
+  sections.observe($('#contacts'));
+  sections.observe($('.hero'));
+}
+$('#form').addEventListener('focusin',()=>document.body.classList.add('editing-form'));
+$('#form').addEventListener('focusout',()=>document.body.classList.remove('editing-form'));
 
 /* ---------------- form → mailto ---------------- */
 $('#form').addEventListener('submit',e=>{

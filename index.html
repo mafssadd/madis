@@ -455,6 +455,26 @@ fieldset.fld{border:0}
   *{transition:none!important;animation:none!important}
   .marq-track{animation:none}
 }
+.hero-title .l2{display:grid;overflow:clip;overflow-clip-margin:.1em}
+.hero-title .l2 b{
+  grid-area:1/1;
+  font:inherit;
+  opacity:0;
+  animation:rotateSubject 6s ease-in-out infinite;
+}
+.hero-title .l2 b:nth-child(1){animation-delay:-.35s}
+.hero-title .l2 b:nth-child(2){animation-delay:1.15s}
+.hero-title .l2 b:nth-child(3){animation-delay:2.65s}
+.hero-title .l2 b:nth-child(4){animation-delay:4.15s}
+@keyframes rotateSubject{
+  0%{opacity:0;transform:translateY(100%)}
+  5.833%,25%{opacity:1;transform:translateY(0)}
+  30.833%,100%{opacity:0;transform:translateY(-100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-title .l2 b{animation:none}
+  .hero-title .l2 b:first-child{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -485,7 +505,15 @@ fieldset.fld{border:0}
   <div class="hero-pin" id="heroPin">
     <div class="hero-sky"></div>
     <picture class="hero-photo"><source media="(max-width:900px)" srcset="img/3d/neva2-m/b000.webp"><img src="img/3d/neva2/b000.webp" alt="Большой Смоленский мост через Неву вечером" fetchpriority="high"></picture>
-    <h1 class="hero-title" id="heroTitle"><span class="l1">Знаем, как</span><span class="l2">спроектировать мост</span></h1>
+    <h1 class="hero-title" id="heroTitle" aria-label="Проектирование автомобильных дорог, мостов, сооружений и путепроводов">
+      <span class="l1">Проектирование</span>
+      <span class="l2" aria-hidden="true">
+        <b>автомобильных дорог</b>
+        <b>мостов</b>
+        <b>сооружений</b>
+        <b>путепроводов</b>
+      </span>
+    </h1>
     <canvas class="hero-bridge" id="bridge" aria-hidden="true"></canvas>
     <div class="hero-foot">
       <i class="hero-line"></i>
@@ -1030,7 +1058,7 @@ function preloader(done){
 
 function intro(){
   if(reduce) return;
-  const t=SplitText.create('#heroTitle span',{type:'words,chars',charsClass:'ch'});
+  const t=SplitText.create('#heroTitle .l1',{type:'words,chars',charsClass:'ch'});
   gsap.from(t.chars,{opacity:0,filter:'blur(14px)',yPercent:30,duration:1.1,ease:'power3.out',stagger:.035});
   gsap.from(['.hero-lead','.quick a'],{opacity:0,y:18,duration:.9,ease:'power2.out',stagger:.07,delay:.5});
 }

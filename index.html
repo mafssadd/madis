@@ -492,25 +492,46 @@ html{scroll-padding-top:var(--hdr)}
   *{transition:none!important;animation:none!important}
   .marq-track{animation:none}
 }
-.hero-title .l2{display:grid;overflow:clip;overflow-clip-margin:.1em}
-.hero-title .l2 b{
-  grid-area:1/1;
-  font:inherit;
-  opacity:0;
-  animation:rotateSubject 6s ease-in-out infinite;
+.hero-title{display:grid;grid-template-columns:100%;overflow:clip;overflow-clip-margin:.1em}
+.hero-title .brand-frame,.hero-title .project-frame{grid-area:1/1;min-width:0}
+.hero-title .brand-frame{align-self:center;font-size:1.75em;animation:madisFrame 6s ease-in-out infinite}
+.hero-title .project-frame{opacity:0;animation:projectFrame 6s ease-in-out infinite}
+.hero-title .l2{display:grid;grid-template-columns:100%;overflow:clip;overflow-clip-margin:.08em}
+.hero-title .l2 b{grid-area:1/1;font:inherit;opacity:0;animation:subjectFrame 6s ease-in-out infinite}
+.hero-title .l2 b:first-child{opacity:1;animation-name:bridgeFrame}
+.hero-title .l2 b:last-child{animation-name:structureFrame}
+@media(min-width:901px){
+  .hero-title .l2 b:last-child{font-size:.77em;align-self:center}
 }
-.hero-title .l2 b:nth-child(1){animation-delay:-.35s}
-.hero-title .l2 b:nth-child(2){animation-delay:1.15s}
-.hero-title .l2 b:nth-child(3){animation-delay:2.65s}
-.hero-title .l2 b:nth-child(4){animation-delay:4.15s}
-@keyframes rotateSubject{
-  0%{opacity:0;transform:translateY(100%)}
-  5.833%,25%{opacity:1;transform:translateY(0)}
-  30.833%,100%{opacity:0;transform:translateY(-100%)}
+.hero-title :is(.brand-frame,.project-frame,.l2 b){animation-delay:-.36s}
+.js-loading .hero-title :is(.brand-frame,.project-frame,.l2 b){animation-play-state:paused}
+@keyframes madisFrame{
+  6%,25%{opacity:1;transform:none}
+  31%,89%{opacity:0;transform:translateY(-120%)}
+  0%,90%,100%{opacity:0;transform:translateY(120%)}
+}
+@keyframes projectFrame{
+  0%{opacity:1;transform:none}
+  6%,12%{opacity:0;transform:translateY(-100%)}
+  13%,25%{opacity:0;transform:translateY(100%)}
+  31%,100%{opacity:1;transform:none}
+}
+@keyframes bridgeFrame{
+  12%,50%{opacity:1;transform:none}
+  0%,8%,56%,100%{opacity:0;transform:translateY(-100%)}
+}
+@keyframes subjectFrame{
+  0%,50%{opacity:0;transform:translateY(100%)}
+  56%,75%{opacity:1;transform:none}
+  81%,100%{opacity:0;transform:translateY(-100%)}
+}
+@keyframes structureFrame{
+  12%,75%{opacity:0;transform:translateY(100%)}
+  0%,8%,81%,100%{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-title .l2 b{animation:none}
-  .hero-title .l2 b:first-child{opacity:1}
+  .hero-title .brand-frame{display:none}
+  .hero-title .project-frame{opacity:1}
 }
 /* Читаемость при малой высоте экрана и без анимации */
 .sbar:not(.on){visibility:hidden}
@@ -613,13 +634,15 @@ html{scroll-padding-top:var(--hdr)}
   <div class="hero-pin" id="heroPin">
     <div class="hero-sky"></div>
     <picture class="hero-photo"><source media="(max-width:900px)" srcset="img/3d/neva2-m/b000.webp"><img src="img/3d/neva2/b000.webp" alt="Большой Смоленский мост через Неву вечером" fetchpriority="high"></picture>
-    <h1 class="hero-title" id="heroTitle" aria-label="Проектирование автомобильных дорог, мостов, сооружений и путепроводов">
-      <span class="l1">Проектирование</span>
-      <span class="l2" aria-hidden="true">
-        <b>автомобильных дорог</b>
-        <b>мостов</b>
-        <b>сооружений</b>
-        <b>путепроводов</b>
+    <h1 class="hero-title" id="heroTitle" aria-label="МАДИС — проектирование мостов, автомобильных дорог и искусственных сооружений">
+      <span class="brand-frame" aria-hidden="true"><span class="brand-text">МАДИС</span></span>
+      <span class="project-frame" aria-hidden="true">
+        <span class="l1">Проектирование</span>
+        <span class="l2">
+          <b>мостов</b>
+          <b>автомобильных дорог</b>
+          <b>искусственных сооружений</b>
+        </span>
       </span>
     </h1>
     <canvas class="hero-bridge" id="bridge" aria-hidden="true"></canvas>
@@ -853,8 +876,8 @@ html{scroll-padding-top:var(--hdr)}
       <h2 id="clH" class="split">Наши заказчики</h2>
     </div>
     <ul class="logos">
-        <li><span class="lg" style="background:#dadbde"><img src="img/logos/nps.webp" alt="АО «Дороги и мосты»" loading="lazy"></span><small>АО «Дороги и мосты»</small></li>
         <li><span class="lg" style="background:#dadbde"><img src="img/logos/morissot.webp" alt="Институт «Мориссот»" loading="lazy"></span><small>Институт «Мориссот»</small></li>
+        <li><span class="lg" style="background:#dadbde"><img src="img/logos/nps.webp" alt="АО «Дороги и мосты»" loading="lazy"></span><small>АО «Дороги и мосты»</small></li>
         <li><span class="lg" style="background:#dcdee1"><img src="img/logos/mostdorstroy.webp" alt="ООО «Мостдорстрой»" loading="lazy"></span><small>ООО «Мостдорстрой»</small></li>
         <li><span class="lg" style="background:#ebe0d7"><img src="img/logos/stroyproekt-nps.webp" alt="АО «Институт „Стройпроект“»" loading="lazy"></span><small>АО «Институт „Стройпроект“»</small></li>
         <li><span class="lg" style="background:#d3d5d8"><img src="img/logos/lider.webp" alt="ООО ПК «ЛИДЕРГРУПП»" loading="lazy"></span><small>ООО ПК «ЛИДЕРГРУПП»</small></li>
@@ -1227,7 +1250,7 @@ function preloader(done){
 
 function intro(){
   if(reduce) return;
-  const t=SplitText.create('#heroTitle .l1',{type:'words,chars',charsClass:'ch'});
+  const t=SplitText.create('#heroTitle .brand-text',{type:'words,chars',charsClass:'ch'});
   gsap.from(t.chars,{opacity:0,filter:'blur(14px)',yPercent:30,duration:1.1,ease:'power3.out',stagger:.035});
   gsap.from(['.hero-lead','.quick a'],{opacity:0,y:18,duration:.9,ease:'power2.out',stagger:.07,delay:.5});
 }
@@ -1248,7 +1271,7 @@ if(!reduce){
     let rest; const settle=()=>{ gsap.killTweensOf(hero); hero.k=0; clearTimeout(rest); rest=setTimeout(()=>gsap.to(hero,{k:1,duration:.3,ease:'power1.out',onUpdate:drawBridge}),140); };
     const H=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.hero',start:'top top',endTrigger:'#services',end:'top bottom',scrub:hero.fixed===null?0.6:false,
       onUpdate:s=>{ if(hero.fixed===null){hero.p=s.progress; settle(); drawBridge();} if(s.isActive) theme('night'); }}});
-    H.to('#heroTitle .l1',{xPercent:-14,opacity:0,duration:.33},.42)
+    H.to('#heroTitle .l1, #heroTitle .brand-text',{xPercent:-14,opacity:0,duration:.33},.42)
      .to('#heroTitle .l2',{xPercent:14,opacity:0,duration:.33},.42)
      .to('.hero-foot',{opacity:0,y:30,duration:.2},.3)
      .to('#bridge',{scale:1.06,duration:.3},.7);
